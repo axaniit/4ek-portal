@@ -20,6 +20,7 @@
     --ucf-black:#000; 
     --ucf-purple:#6A0DAD; 
     --ucf-red:#C1121F; 
+    --ucf-orange:#F28C28;
     --portal-green: #2e7d32; 
   }
 
@@ -259,11 +260,13 @@
   .cat-black .fc-daygrid-event-dot, .cat-black .fc-list-event-dot { border-color:var(--ucf-black); background:var(--ucf-black); }
   .cat-purple .fc-daygrid-event-dot, .cat-purple .fc-list-event-dot { border-color:var(--ucf-purple); background:var(--ucf-purple); }
   .cat-red .fc-daygrid-event-dot, .cat-red .fc-list-event-dot { border-color:var(--ucf-red); background:var(--ucf-red); }
+  .cat-orange .fc-daygrid-event-dot, .cat-orange .fc-list-event-dot { border-color:var(--ucf-orange); background:var(--ucf-orange); }
 
   .fc-timegrid-event.cat-gold  { border-left: 4px solid var(--ucf-gold); }
   .fc-timegrid-event.cat-black { border-left: 4px solid var(--ucf-black); }
   .fc-timegrid-event.cat-purple{ border-left: 4px solid var(--ucf-purple); }
   .fc-timegrid-event.cat-red   { border-left: 4px solid var(--ucf-red); }
+  .fc-timegrid-event.cat-orange{ border-left: 4px solid var(--ucf-orange); }
 
   /* Confetti */
   #confettiModal{ z-index:10002; }
@@ -767,6 +770,7 @@ function catClass(cat){
   if (c.startsWith("event"))    return "cat-black";
   if (c.startsWith("meeting"))  return "cat-purple";
   if (c.startsWith("deadline")) return "cat-red";
+  if (c.startsWith("recruit"))  return "cat-orange";
   return "cat-gold";
 }
 function isActiveEvent(ev){
