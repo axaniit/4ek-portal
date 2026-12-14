@@ -15,7 +15,7 @@
     --ucf-gold:#F4CA3D; 
     --ucf-black:#000; 
     --ucf-purple:#6A0DAD; 
-    --ucf-red:#C1121F;
+    --ucf-red:#C1121F; 
     --ucf-orange:#F28C28; 
   }
 
@@ -483,7 +483,7 @@
   .fc-timegrid-event.cat-black { border-left: 4px solid var(--ucf-black)!important; border:1px solid rgba(0,0,0,.25) !important;      background: rgba(0,0,0,.06) !important; }
   .fc-timegrid-event.cat-purple{ border-left: 4px solid var(--ucf-purple)!important;border:1px solid rgba(106,13,173,.30) !important;   background: rgba(106,13,173,.10) !important; }
   .fc-timegrid-event.cat-red   { border-left: 4px solid var(--ucf-red)  !important;  border:1px solid rgba(193,18,31,.30) !important;   background: rgba(193,18,31,.10) !important; }
-  .fc-timegrid-event.cat-orange{ border-left: 4px solid var(--ucf-orange)!important; border:1px solid rgba(242,140,40,.35) !important; background: rgba(242,140,40,.12) !important; }
+  .fc-timegrid-event.cat-orange{ border-left: 4px solid var(--ucf-orange) !important; border:1px solid rgba(242,140,40,.35) !important; background: rgba(242,140,40,.10) !important; }
 
   .pp-wrap{
     position:fixed; inset:0;
@@ -743,9 +743,9 @@
             <option value="">All categories</option>
             <option>Socials</option>
             <option>Events</option>
-            <option>Recruitment Events</option>
             <option>Meetings</option>
             <option>Deadlines</option>
+            <option>Recruitment Events</option>
           </select>
         </div>
 
@@ -866,9 +866,9 @@
               <select id="ev_cat">
                 <option>Socials</option>
                 <option>Events</option>
-                <option>Recruitment Events</option>
                 <option>Meetings</option>
                 <option>Deadlines</option>
+                <option>Recruitment Events</option>
               </select>
             </label>
 
@@ -1077,7 +1077,7 @@
 <script>
 /* ===== CONFIG ===== */
 const API = "https://script.google.com/macros/s/AKfycbxUUnLnZWfYGe0ZJ5NKtoLXa78qXCK-cEeCv2Ip_3Xm_XUDy-fFp-w0gShBxakcjJdCPg/exec";
-const SESSION_KEY = "portal_session_v2";
+const SESSION_KEY = "portal_session_v1";
 let CURRENT_SEMESTER = "Unassigned";
 let SEMESTER_RANGES = [];
 
@@ -1114,76 +1114,24 @@ function isTrue(v){
 }
 function nl2br(s){ return String(s ?? "").replace(/\n/g, "<br>"); }
 
-function portalLoginLocation(){
-  const p=window.location.pathname;
-  const base=p.replace(/\/[^\/]*$/, "");
-  return window.location.origin + base + "/index.html";
-}
-function portalSessionData(){
-  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || '{}'); }
-  catch (_) { return {}; }
-}
-function portalRequireSession(){
-  const s=portalSessionData();
-  if (!s.session_token || !/^[a-f0-9]{64}$/i.test(s.session_token) ||
-      !s.session_expires_at || Date.now() >= Date.parse(s.session_expires_at)){
-    localStorage.removeItem(SESSION_KEY);
-    window.location.replace(portalLoginLocation());
-    throw new Error('Your secure session has expired. Please log in again.');
-  }
-  return s.session_token;
-}
-async function portalCall(action, data){
-  const token=portalRequireSession();
-  const body={...(data||{}),action,session_token:token};
-  const r=await fetch(API+"?action="+encodeURIComponent(action),{
-    method:'POST',mode:'cors',cache:'no-store',redirect:'follow',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)
-  });
-  const raw=await r.text();
-  let obj;
-  try{obj=JSON.parse(raw)}catch(_){obj={ok:false,error:'Non-JSON response',body:raw};}
-  if(obj && (obj.error==='authentication_required')){
-    localStorage.removeItem(SESSION_KEY);
-    window.location.replace(portalLoginLocation());
-    throw new Error('Session expired. Please log in again.');
-  }
-  return obj;
-}
-async function portalVerifyRole(expected){
-  const s=portalSessionData();
-  const user=await portalCall('whoami',{});
-  if(!user||user.ok!==true){
-    localStorage.removeItem(SESSION_KEY);
-    window.location.replace(portalLoginLocation());
-    throw new Error('Could not verify current session.');
-  }
-  if (user.role!==expected){
-    const page=user.role==='owner'?'owner.html':(user.role==='admin'?'admin.html':(user.role==='officer'?'officer.html':'student.html'));
-    window.location.replace(portalLoginLocation().replace(/index\.html$/,page));
-    throw new Error('This page is restricted to '+expected+' accounts.');
-  }
-  // Server confirms current account role; the browser's stored role is not authoritative.
-  return user;
-}
-async function portalSecureLogout(){
-  const token=portalSessionData().session_token;
-  if(token){try{await portalCall('logout',{})}catch(_){}}
-  ['portal_session_v2','portal_session_v1','portal_session_v8'].forEach(k=>localStorage.removeItem(k));
-  window.location.replace(portalLoginLocation());
-}
-
 function getSession(){ try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "{}"); } catch(e){ return {}; } }
 function toast(el, ok, msg){ el.className = "msg " + (ok ? "ok" : "err"); el.textContent = msg || ""; }
 
 async function GET(q){
-  const data={...(q||{})};
-  const action=String(data.action||'');
-  delete data.action;
-  return portalCall(action,data);
+  const r = await fetch(API + "?" + new URLSearchParams(q), { mode:"cors", cache:"no-cache" });
+  const t = await r.text();
+  try { return JSON.parse(t); } catch(e) { return { ok:false, error:"Non-JSON response", body:t }; }
 }
 async function POST(action, payload){
-  return portalCall(action,payload||{});
+  const r = await fetch(API + "?action=" + encodeURIComponent(action), {
+    method:"POST",
+    mode:"cors",
+    cache:"no-cache",
+    headers:{ "Content-Type":"text/plain;charset=utf-8" },
+    body: JSON.stringify(payload || {})
+  });
+  const t = await r.text();
+  try { return JSON.parse(t); } catch(e) { return { ok:false, error:"Non-JSON response", body:t }; }
 }
 
 async function GET_tryActions(actions, params){
@@ -1479,11 +1427,11 @@ function studentDisplayName(studentIdOrEmail){
 /* ===== CATEGORY → CSS CLASS ===== */
 function catClass(cat){
   const c = String(cat || "").toLowerCase();
-  if (c.startsWith("social"))      return "cat-gold";
-  if (c.startsWith("recruitment")) return "cat-orange";
-  if (c.startsWith("event"))       return "cat-black";
+  if (c.startsWith("social"))   return "cat-gold";
+  if (c.startsWith("event"))    return "cat-black";
   if (c.startsWith("meeting"))  return "cat-purple";
   if (c.startsWith("deadline")) return "cat-red";
+  if (c.startsWith("recruitment")) return "cat-orange";
   return "cat-gold";
 }
 
@@ -2013,7 +1961,6 @@ function autofillEventIdIfEmpty(){
 /* ===== BOOT ===== */
 (async function(){
   try{
-    await portalVerifyRole("admin");
     await loadSemesterConfig();
 
     const meHoursSub = document.getElementById("meHoursSub");
@@ -2961,10 +2908,10 @@ function normCat(v){
   if (!s) return "";
   const t = s.toLowerCase();
   if (t.startsWith("social")) return "Socials";
-  if (t.startsWith("recruitment")) return "Recruitment Events";
   if (t.startsWith("event")) return "Events";
   if (t.startsWith("meeting")) return "Meetings";
   if (t.startsWith("deadline")) return "Deadlines";
+  if (t.startsWith("recruitment")) return "Recruitment Events";
   return s;
 }
 function getReqHours(row){
