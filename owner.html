@@ -16,6 +16,7 @@
     --ucf-black:#000; 
     --ucf-purple:#6A0DAD; 
     --ucf-red:#C1121F; 
+    --ucf-orange:#F28C28;
   }
 
   body {
@@ -475,12 +476,14 @@
   .cat-black .fc-daygrid-event-dot, .cat-black .fc-list-event-dot { border-color:var(--ucf-black)!important; background:var(--ucf-black)!important; }
   .cat-purple .fc-daygrid-event-dot, .cat-purple .fc-list-event-dot { border-color:var(--ucf-purple)!important; background:var(--ucf-purple)!important; }
   .cat-red   .fc-daygrid-event-dot, .cat-red   .fc-list-event-dot { border-color:var(--ucf-red)  !important; background:var(--ucf-red)  !important; }
+  .cat-orange .fc-daygrid-event-dot, .cat-orange .fc-list-event-dot { border-color:var(--ucf-orange) !important; background:var(--ucf-orange) !important; }
 
   .fc-timegrid-event{ border-radius:10px !important; overflow:hidden; }
   .fc-timegrid-event.cat-gold  { border-left: 4px solid var(--ucf-gold) !important;  border:1px solid rgba(244,202,61,.35) !important; background: rgba(244,202,61,.10) !important; }
   .fc-timegrid-event.cat-black { border-left: 4px solid var(--ucf-black)!important; border:1px solid rgba(0,0,0,.25) !important;      background: rgba(0,0,0,.06) !important; }
   .fc-timegrid-event.cat-purple{ border-left: 4px solid var(--ucf-purple)!important;border:1px solid rgba(106,13,173,.30) !important;   background: rgba(106,13,173,.10) !important; }
   .fc-timegrid-event.cat-red   { border-left: 4px solid var(--ucf-red)  !important;  border:1px solid rgba(193,18,31,.30) !important;   background: rgba(193,18,31,.10) !important; }
+  .fc-timegrid-event.cat-orange{ border-left: 4px solid var(--ucf-orange) !important; border:1px solid rgba(242,140,40,.35) !important; background: rgba(242,140,40,.10) !important; }
 
   .pp-wrap{
     position:fixed; inset:0;
@@ -775,6 +778,7 @@
             <option>Events</option>
             <option>Meetings</option>
             <option>Deadlines</option>
+            <option>Recruitment Events</option>
           </select>
         </div>
 
@@ -897,6 +901,7 @@
                 <option>Events</option>
                 <option>Meetings</option>
                 <option>Deadlines</option>
+                <option>Recruitment Events</option>
               </select>
             </label>
 
@@ -1564,6 +1569,7 @@ function catClass(cat){
   if (c.startsWith("event"))    return "cat-black";
   if (c.startsWith("meeting"))  return "cat-purple";
   if (c.startsWith("deadline")) return "cat-red";
+  if (c.startsWith("recruit"))  return "cat-orange";
   return "cat-gold";
 }
 
@@ -3072,6 +3078,7 @@ function normCat(v){
   if (t.startsWith("event")) return "Events";
   if (t.startsWith("meeting")) return "Meetings";
   if (t.startsWith("deadline")) return "Deadlines";
+  if (t.startsWith("recruit")) return "Recruitment Events";
   return s;
 }
 function getReqHours(row){
