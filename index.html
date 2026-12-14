@@ -258,6 +258,11 @@
         return;
       }
 
+      if (normalizedRole === "officer") {
+        window.location.href = base + "/officer.html";
+        return;
+      }
+
       window.location.href = base + "/student.html";
     }
 
