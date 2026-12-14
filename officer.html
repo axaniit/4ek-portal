@@ -853,15 +853,6 @@
           <label style="margin-top:10px;">Notes
             <input id="ev_notes">
           </label>
-          <fieldset id="evPocFields" style="border:1px solid #e5e5e5;border-radius:10px;padding:12px 16px;margin-top:14px;background:#fafafa;min-width:0;">
-            <legend style="padding:0 8px;font-weight:600;color:#333;">Event Point of Contact (Admin POC)</legend>
-            <div class="muted small" style="margin-bottom:10px;">Enter the event contact's name and email here. Optional for socials and meetings; leave blank when no contact is assigned.</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
-              <label>POC Name <input id="ev_poc_name" type="text" placeholder="Contact name" autocomplete="off"></label>
-              <label>POC Email Address <input id="ev_poc_email" type="email" placeholder="contact@example.com" autocomplete="off"></label>
-            </div>
-          </fieldset>
-
           <div class="shift-admin">
             <div class="shift-admin-top">
               <label style="display:flex;align-items:center;gap:10px;margin:0;">
@@ -956,12 +947,6 @@
       <div id="mWhere" class="muted"></div>
       <div id="mDesc" class="muted"></div>
       <div id="mCap" class="cap"></div>
-      <div id="mPocDetails" style="margin-top:12px;padding:12px;border:1px solid #eee;border-radius:8px;">
-        <strong>Admin POC</strong>
-        <div id="mPocName" class="small"></div>
-        <div id="mPocEmail" class="small"></div>
-      </div>
-
       <div class="self-actions">
         <div id="mShiftWrap" style="display:none; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid #ddd;">
           <div class="muted small" style="margin-bottom:6px;">This event uses shifts:</div>
@@ -1905,7 +1890,6 @@ function autofillEventIdIfEmpty(){
 
     const sess = getSession();
 
-    // This is the Officer interface; existing login and session handling stay unchanged.
     if (String(sess.role || "").trim().toLowerCase() !== "officer") {
       showPopup(false, "Officer access required", "Please sign in with an Officer account to use this page.");
       return;
@@ -2470,18 +2454,6 @@ function openModal(data){
   document.getElementById("mWhere").textContent = ev.location ? `Location: ${ev.location}` : "";
   const desc = ev.description || ev.details || ev.notes || "";
   document.getElementById("mDesc").textContent = desc ? `Description: ${desc}` : "";
-  const pocName = String(ev.admin_poc_name || '').trim();
-  const pocEmail = String(ev.admin_poc_email || '').trim();
-  document.getElementById("mPocName").textContent = pocName || "Not assigned";
-  const pocEmailEl = document.getElementById("mPocEmail");
-  pocEmailEl.textContent = "";
-  if (pocEmail) {
-    const mailLink = document.createElement("a");
-    mailLink.href = "mailto:" + pocEmail;
-    mailLink.textContent = pocEmail;
-    pocEmailEl.appendChild(mailLink);
-  }
-
   const capEl = document.getElementById("mCap");
   const limit = Number(ev.signup_capacity || 0);
   capEl.textContent = limit > 0 ? `Sign-ups: ${sAcc.length} / ${limit}` : `Sign-ups: ${sAcc.length} (no cap)`;
@@ -2574,8 +2546,6 @@ function openModal(data){
     document.getElementById('ev_hours').value = ev.hours_value != null ? ev.hours_value : 0;
     document.getElementById('ev_cap').value   = ev.signup_capacity != null ? ev.signup_capacity : 0;
     document.getElementById('ev_notes').value = ev.notes || ev.description || '';
-    document.getElementById('ev_poc_name').value = ev.admin_poc_name || '';
-    document.getElementById('ev_poc_email').value = ev.admin_poc_email || '';
 
     try{
       const shifts = await loadShiftsForEvent(ev.event_id || ev.id || "");
@@ -2711,6 +2681,7 @@ async function saveEvent(){
 
   const payload = {
     event_id: (document.getElementById('ev_id').value || '').trim(),
+    actor_id: currentOfficerId,
     title: (document.getElementById('ev_title').value || '').trim(),
     category: document.getElementById('ev_cat').value || 'Events',
     start: startDt,
@@ -2719,8 +2690,6 @@ async function saveEvent(){
     hours_value: hoursInput,
     signup_capacity: Number(document.getElementById('ev_cap').value || 0),
     notes: (document.getElementById('ev_notes').value || '').trim(),
-    admin_poc_name: (document.getElementById('ev_poc_name').value || '').trim(),
-    admin_poc_email: (document.getElementById('ev_poc_email').value || '').trim(),
     active: true,
     shifts_enabled: !!shiftPack.enabled,
     shifts_required: shiftPack.enabled ? !!shiftPack.required : false,
