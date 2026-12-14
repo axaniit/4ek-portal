@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Officer Portal</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root { 
+    --ucf-gold:#F4CA3D; 
+    --ucf-black:#000; 
+    --ucf-purple:#6A0DAD; 
+    --ucf-red:#C1121F; 
+    --ucf-orange:#F28C28; 
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #fff;
+    color: #333;
+  }
+
+  /* ========= HERO ========= */
+  section.portal-hero{
+    background:#F4CA3D !important;        
+    background-image:none !important;     
+    min-height:110px !important;          
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    padding:0 !important;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  section.portal-hero h1{
+    font-family:"Montserrat", sans-serif !important;
+    font-size:44px !important;
+    font-weight:700 !important;
+    margin:0 !important;
+    color:#111 !important;
+  }
+
+  .portal-accent-line{
+    height:6px !important;
+    background:#F4CA3D !important;
+    margin-top: -24px; 
+    margin-bottom: 24px;
+  }
+
+  /* Main Container */
+  #officer-app { 
+    max-width:1100px; 
+    margin: 0 auto; 
+    padding: 0 16px 40px 16px;
+  }
+
+  /* Calendar */
+  #calendar{ min-height: 640px; }
+  #calendar, #calendar * { font-family: inherit; }
+
+  /* Top Header Stats */
+  .amb-top{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 16px}
+  .muted{color:#666}.small{font-size:12px}.h-name{font-weight:600;font-size:18px}
+  .h-big{font-size:40px;font-weight:700;margin-top:4px}
+  .hours{text-align:right}
+
+  /* Grid Layout */
+  .top-grid{
+    display:grid;
+    gap:16px;
+    margin:0 0 16px;
+    align-items:start;
+  }
+  @media (min-width: 980px){ 
+    .top-grid{ grid-template-columns: 1fr 1fr; } 
+  }
+  
+  .card{
+    border:1px solid #e5e5e5;
+    border-radius:12px;
+    box-shadow:0 4px 14px rgba(0,0,0,.04);
+    overflow:hidden;
+    background:#fff;
+    margin:12px 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-h{padding:12px 16px;border-bottom:1px solid #eee;font-weight:600}
+  .card-b{
+    padding:16px;
+    flex: 1;
+  }
+
+  /* Forms & Inputs */
+  .form h4 { margin:.25rem 0 .5rem; font-size: 20px; font-weight: 700; }
+  .form label{display:block;margin:8px 0}
+  .form select, .form input, .form textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px; font-family: inherit; box-sizing: border-box;}
+  
+  /* MAIN BUTTONS */
+  .form button, #btnReq, #btnSignup {
+    margin-top:6px;
+    padding:12px 16px;
+    border:0;
+    background:#111;
+    color:#fff;
+    border-radius:8px;
+    cursor:pointer;
+    font-family: inherit;
+    font-size: 13px; 
+    font-weight: 700;
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+  }
+  .form button:hover {opacity:.9}
+  .form button:disabled {opacity:.6;cursor:not-allowed}
+
+  /* PENDING REFRESH */
+  #pcRefresh {
+    padding:10px 14px;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight: 700;
+    background: var(--ucf-gold);
+    color: #000;
+  }
+  #pcRefresh:hover { opacity: .9; }
+
+  /* HISTORY REFRESH */
+  #btnMeRefresh {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+    color: #333 !important;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0;
+    text-transform: none;
+  }
+  #btnMeRefresh:hover { background: #fafafa !important; }
+
+  /* Secondary Buttons */
+  .secondary{padding:8px 10px;border:1px solid #ddd;border-radius:8px;background:#fff;cursor:pointer}
+  .secondary:hover{background:#fafafa}
+
+  .msg{margin-top:8px;font-size:13px}.ok{color:#1a7f37}.err{color:#b00020}
+
+  /* Requirements List */
+  .rq-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid #f4f4f4}
+  .rq-row:last-child{border-bottom:none}
+  .rq-lbl{display:flex;align-items:flex-start;gap:10px}
+  .rq-meta{color:#666;font-size:12px;margin-top:2px}
+  .rq-pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #e6e6e6;font-size:12px}
+
+  /* Tables */
+  .ptable{width:100%;border-collapse:collapse}
+  .ptable th,.ptable td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle}
+  .ptable tbody tr:nth-child(odd) { background: #fff; }
+  .ptable tbody tr:nth-child(even) { background: #f9f9f9; }
+
+  /* PENDING CENTER ACTIONS */
+  .pc-actions-cell {
+    text-align: center !important;
+    vertical-align: middle !important;
+    display: flex;
+    justify-content: center;
+    gap: 12px; 
+  }
+
+  .pc-actions-cell .actBtn {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    font-size: 20px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+  }
+  .pc-actions-cell .actBtn:hover {
+    transform: scale(1.2);
+  }
+
+  .emoji-badge {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 24px; 
+  }
+
+  #pcApproveSel, #pcDenySel {
+    background-color: #F4CA3D !important; 
+    color: #000 !important;
+    border: none !important;
+    border-radius: 8px !important;       
+    padding: 12px 24px !important;       
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    text-transform: uppercase !important;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: inline-block;
+    width: auto;
+  }
+  
+  #pcApproveSel:hover, #pcDenySel:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .admin-reply-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+
+  .emoji-bg { 
+    background: #fff; 
+    border-radius: 50%; 
+    padding: 4px; 
+    width: 24px; height: 24px;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15); 
+  }
+
+  /* Scroll areas */
+  #pcCardBody{display:flex;flex-direction:column;min-height:0}
+  #pcTableWrap{
+    flex:1;
+    min-height:0;
+    max-height:1000px;
+    overflow:auto;
+    border:1px solid #eee;
+    border-radius:10px;
+  }
+
+  .ev-scroll{
+    overflow-x:auto;
+    overflow-y:visible; /* Ensure internal inputs aren't cut */
+    padding-bottom:12px;
+  }
+  .ev-scroll::-webkit-scrollbar{ height:10px }
+  .ev-scroll::-webkit-scrollbar-thumb{ background:rgba(0,0,0,.22); border-radius:999px }
+  .ev-scroll::-webkit-scrollbar-track{ background:rgba(0,0,0,.05); border-radius:999px }
+
+  /* Shift Editor */
+  .shift-admin{
+    margin-top:12px;
+    border:1px solid #eee;
+    border-radius:12px;
+    background:#fafafa;
+    padding:12px;
+    min-width: 980px; /* Match form grid */
+  }
+  .shift-admin-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .shift-scroll{
+    overflow:auto;
+    max-height: 400px;
+    border:1px solid #eee;
+    border-radius:12px;
+    background:#fff;
+    margin-top: 10px;
+  }
+  .shift-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:880px;
+  }
+  .shift-table th,.shift-table td{
+    padding:10px 8px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+    vertical-align:top;
+    font-size:13px;
+  }
+  .shift-table th{
+    font-size:12px;
+    color:#666;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    background:#fafafa;
+    position:sticky;
+    top:0;
+    z-index:1;
+  }
+  .shift-table input[type="datetime-local"],
+  .shift-table input[type="number"],
+  .shift-table input[type="text"],
+  .shift-table input[type="time"]{
+    width:100%;
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    background:#fff;
+  }
+  .shift-table input[type="checkbox"]{ width:auto; }
+
+  /* History */
+  .hist-top{display:grid;gap:10px}
+  @media (min-width: 900px){
+    .hist-top{ grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .hist-card{
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:12px;
+    background:#fafafa
+  }
+  .hist-big{
+    font-size:28px;
+    font-weight:700;
+    margin-top:4px
+  }
+  .hist-table{
+    width:100%;
+    border-collapse:collapse
+  }
+  .hist-table th,
+  .hist-table td{
+    border-bottom:1px solid #eee;
+    padding:10px 8px;
+    text-align:left;
+    vertical-align:top
+  }
+  .hist-table tbody tr:nth-child(odd) { background: #fff; }
+  .hist-table tbody tr:nth-child(even) { background: #f9f9f9; }
+
+  .hist-table th{
+    font-size:12px;
+    color:#666;
+    text-transform:uppercase;
+    letter-spacing:.02em
+  }
+  .tag{
+    display:inline-block;
+    padding:2px 8px;
+    border:1px solid #ddd;
+    border-radius:999px;
+    font-size:12px;
+    color:#444;
+    background:#fff
+  }
+  .hist-scroll{
+    max-height:320px;
+    overflow-y:scroll;
+    overflow-x:auto;
+    border:1px solid #eee;
+    border-radius:12px
+  }
+  .hist-scroll::-webkit-scrollbar{ width:10px; height:10px }
+  .hist-scroll::-webkit-scrollbar-thumb{
+    background:rgba(0,0,0,.22);
+    border-radius:999px
+  }
+  .hist-scroll::-webkit-scrollbar-track{
+    background:rgba(0,0,0,.05);
+    border-radius:999px
+  }
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}
+  #eventModal .modal-dialog{width:min(920px,100%); max-height: 90vh; background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2); display: flex; flex-direction: column;}
+  #eventModal .modal-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee; flex-shrink: 0;}
+  #eventModal .modal-b{padding:16px; overflow-y: auto; flex: 1;}
+  #eventModal .modal-f{padding:12px 16px;border-top:1px solid #eee;text-align:right;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap; flex-shrink: 0;}
+  #eventModal .modal .x{background:transparent;border:0;font-size:22px;cursor:pointer}
+  
+  /* Roster Scroll Lists */
+  .rosters{display:grid;gap:16px;margin-top:12px}
+  @media (min-width: 900px){ .rosters{ grid-template-columns: 1fr 1fr; } }
+  .roster{
+    margin:.25rem 0 0;
+    padding: 8px 18px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    list-style-type: decimal;
+  }
+  .roster::-webkit-scrollbar{ width: 8px; }
+  .roster::-webkit-scrollbar-thumb{ background: rgba(0,0,0,.15); border-radius: 999px; }
+  .roster::-webkit-scrollbar-track{ background: transparent; }
+
+  .cap{margin:8px 0 0;font-weight:600}
+
+  .self-actions{margin:12px 0 0;padding:12px;border:1px solid #eee;border-radius:12px;background:#fafafa;box-sizing:border-box;}
+  
+  .self-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .self-row > label {
+    flex: 1;
+    min-width: 140px;
+    margin: 0;
+  }
+  .self-row input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-top: 6px;
+    box-sizing: border-box;
+  }
+  .self-btns{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+
+  /* FullCalendar Overrides */
+  .fc, .fc * { pointer-events:auto; }
+  .fc-event, .fc-event * { pointer-events:auto !important; }
+  .fc .fc-toolbar{
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:10px 12px;
+    margin-bottom:12px;
+  }
+  .fc .fc-toolbar-title{ font-weight:700; color:#111; }
+  .fc .fc-button{
+    background:#fff !important;
+    border:1px solid #ddd !important;
+    color:#111 !important;
+    box-shadow:none !important;
+    text-transform:none !important;
+    opacity:1 !important;
+  }
+  .fc .fc-button .fc-icon{ color:#111 !important; }
+  .fc .fc-button:hover{ background:#f7f7f7 !important; }
+  .fc .fc-button:disabled{ opacity:.55 !important; }
+  .fc .fc-button-primary:not(:disabled).fc-button-active,
+  .fc .fc-button-primary:not(:disabled):active{
+    background: rgba(244,202,61,.15) !important;
+    border-color: rgba(244,202,61,.45) !important;
+    color:#111 !important;
+  }
+  .fc .fc-event,
+  .fc .fc-event-main,
+  .fc .fc-daygrid-event,
+  .fc .fc-timegrid-event{
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+  .fc .fc-list-event:hover td{ background: rgba(0,0,0,.03) !important; }
+
+  .cat-gold  .fc-daygrid-event-dot, .cat-gold  .fc-list-event-dot { border-color:var(--ucf-gold) !important; background:var(--ucf-gold) !important; }
+  .cat-black .fc-daygrid-event-dot, .cat-black .fc-list-event-dot { border-color:var(--ucf-black)!important; background:var(--ucf-black)!important; }
+  .cat-purple .fc-daygrid-event-dot, .cat-purple .fc-list-event-dot { border-color:var(--ucf-purple)!important; background:var(--ucf-purple)!important; }
+  .cat-red   .fc-daygrid-event-dot, .cat-red   .fc-list-event-dot { border-color:var(--ucf-red)  !important; background:var(--ucf-red)  !important; }
+  .cat-orange .fc-daygrid-event-dot, .cat-orange .fc-list-event-dot { border-color:var(--ucf-orange) !important; background:var(--ucf-orange) !important; }
+
+  .fc-timegrid-event{ border-radius:10px !important; overflow:hidden; }
+  .fc-timegrid-event.cat-gold  { border-left: 4px solid var(--ucf-gold) !important;  border:1px solid rgba(244,202,61,.35) !important; background: rgba(244,202,61,.10) !important; }
+  .fc-timegrid-event.cat-black { border-left: 4px solid var(--ucf-black)!important; border:1px solid rgba(0,0,0,.25) !important;      background: rgba(0,0,0,.06) !important; }
+  .fc-timegrid-event.cat-purple{ border-left: 4px solid var(--ucf-purple)!important;border:1px solid rgba(106,13,173,.30) !important;   background: rgba(106,13,173,.10) !important; }
+  .fc-timegrid-event.cat-red   { border-left: 4px solid var(--ucf-red)  !important;  border:1px solid rgba(193,18,31,.30) !important;   background: rgba(193,18,31,.10) !important; }
+  .fc-timegrid-event.cat-orange{ border-left: 4px solid var(--ucf-orange) !important; border:1px solid rgba(242,140,40,.35) !important; background: rgba(242,140,40,.10) !important; }
+
+  .pp-wrap{
+    position:fixed; inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex; align-items:center; justify-content:center;
+    padding:16px;
+    z-index:100000;
+  }
+  .pp-card{
+    width:min(420px,100%);
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    padding:18px 18px 14px;
+    text-align:center;
+  }
+  .pp-icon{
+    width:46px;height:46px;border-radius:999px;
+    background:#111;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 10px;
+    font-weight:800;
+  }
+  .pp-icon.bad{ background:#b00020; }
+  .pp-title{ font-weight:700;font-size:18px;margin:4px 0 6px; }
+  .pp-msg{
+    color:#333;font-size:14px;line-height:1.35;
+    margin:0 0 12px;
+    white-space:pre-wrap;
+  }
+  .pp-actions{ display:flex;justify-content:center; }
+  .pp-btn{
+    padding:10px 18px;border:0;border-radius:10px;
+    background:#111;color:#fff;cursor:pointer;
+  }
+  .pp-btn:hover{ opacity:.92; }
+
+  #confettiModal{ z-index:10002; }
+  #confettiModal.modal{
+    position:fixed;inset:0;background:rgba(0,0,0,.4);
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  }
+  #confettiModal .modal-dialog{
+    width:min(820px,100%);
+    background:#fff;border-radius:12px;overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.2)
+  }
+  #confettiModal .modal-h{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 16px;border-bottom:1px solid #eee
+  }
+  #confettiModal .modal-b{ padding:16px;min-height:140px }
+  #confettiModal .modal-f{
+    padding:12px 16px;border-top:1px solid #eee;text-align:right;
+    display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap
+  }
+  #confettiModal .x{background:transparent;border:0;font-size:22px;cursor:pointer}
+  #confettiModal .secondary{padding:10px 14px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer}
+  #confettiModal .secondary:hover{background:#f7f7f7}
+
+
+  /* ===== PERSONAL FORMS + FILES ===== */
+  .portal-workflow-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    align-items:start;
+  }
+  @media (max-width:850px){ .portal-workflow-grid{grid-template-columns:1fr;} }
+  .portal-workflow-panel{
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:14px;
+    background:#fafafa;
+  }
+  .portal-check-line{
+    display:flex !important;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+  }
+  .portal-check-line input{width:auto !important;margin:0;}
+  .portal-status-pill{
+    display:inline-block;
+    border:1px solid #ddd;
+    border-radius:999px;
+    padding:3px 9px;
+    font-size:12px;
+    background:#fff;
+  }
+  .portal-status-pill.open{border-color:#2e7d32;color:#2e7d32;background:rgba(46,125,50,.08);}
+  .portal-status-pill.closed{border-color:#b00020;color:#b00020;background:rgba(176,0,32,.06);}
+  .portal-file-item{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+  }
+  .portal-file-item:last-child{border-bottom:0;}
+  .portal-file-item a{color:#111;font-weight:700;}
+  .portal-file-remove{white-space:nowrap;align-self:center;}
+  .portal-table-wrap{overflow:auto;border:1px solid #eee;border-radius:10px;}
+  .portal-table{width:100%;border-collapse:collapse;min-width:720px;}
+  .portal-table th,.portal-table td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;}
+  .portal-table th{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.02em;background:#fafafa;}
+  .portal-table tbody tr:nth-child(even){background:#f9f9f9;}
+  .portal-table tbody tr.portal-two-week-row{background:rgba(46,125,50,.15) !important;}
+  .portal-review-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .portal-review-actions button{padding:7px 10px;margin:0;border-radius:7px;border:0;cursor:pointer;font-weight:700;}
+  .portal-approve{background:#2e7d32;color:#fff;}
+  .portal-deny{background:#b00020;color:#fff;}
+  .portal-owner-toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+
+</style>
+</head>
+<body>
+
+  <section class="portal-hero">
+    <h1>4EK Ambassador Portal</h1>
+  </section>
+  <div class="portal-accent-line"></div>
+
+<div id="officer-app">
+  <header class="amb-top">
+    <div>
+      <div class="muted" id="officerGreet">Welcome</div>
+      <div class="h-name" id="officerName">—</div>
+    </div>
+    <div class="hours">
+      <div class="muted">My Semester Total Hours</div>
+      <div class="h-big" id="meHoursTotal">0</div>
+      <div class="muted small" id="meHoursSub" style="margin-top:2px;">Loading…</div>
+    </div>
+  </header>
+
+  <section class="top-grid">
+    <div class="card">
+      <div class="card-h">Quick Actions (My Requests)</div>
+      <div class="card-b">
+        <form id="formRequest" class="form" autocomplete="off">
+          <h4>Attendance Request</h4>
+          <label>Choose event
+            <select id="reqEvent"></select>
+          </label>
+
+          <label id="reqShiftWrap" style="display:none;">Shift
+            <select id="reqShift"></select>
+            <div class="muted small" id="reqShiftHint" style="margin-top:6px;"></div>
+          </label>
+
+          <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label>Requested hours (optional)
+              <input id="reqHours" type="number" step="0.25" min="0" placeholder="e.g., 3">
+            </label>
+            <div class="muted small" style="display:flex;align-items:center;">
+              If you didn’t attend the full time, enter how many hours you did attend.
+            </div>
+          </div>
+          <label>Comment (notes, times you’re available, etc.)
+            <textarea id="reqComment" rows="2" placeholder="I can work 2–4pm because …"
+              style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;"></textarea>
+          </label>
+          <button id="btnReq" type="submit">Submit request</button>
+          <div class="msg" id="msgReq"></div>
+        </form>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eee;">
+
+        <form id="formSignup" class="form" autocomplete="off">
+          <h4>Event Sign-Up</h4>
+          <label>Choose event
+            <select id="signupEvent"></select>
+          </label>
+
+          <label id="suShiftWrap" style="display:none;">Shift
+            <select id="suShift"></select>
+            <div class="muted small" id="suShiftHint" style="margin-top:6px;"></div>
+          </label>
+
+          <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label>Requested hours (optional)
+              <input id="suHours" type="number" step="0.25" min="0" placeholder="e.g., 3">
+            </label>
+            <div class="muted small" style="display:flex;align-items:center;">
+              If you plan to attend part of the time, enter the hours here.
+            </div>
+          </div>
+          <label>Comment (notes, times you’re available, etc.)
+            <textarea id="suComment" rows="2" placeholder="I’m available after class at 3:30…"
+              style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;"></textarea>
+          </label>
+          <button id="btnSignup" type="submit">Sign up</button>
+          <div class="msg" id="msgSignup"></div>
+        </form>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eee;">
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <h4 style="margin:.25rem 0;">My History</h4>
+            <button id="btnMeRefresh" type="button">Refresh</button>
+          </div>
+
+          <div class="muted small" style="margin-bottom:10px;">
+            This shows your <b>requests</b> and your <b>approved attendance</b>. Totals only include approved attendance hours.
+          </div>
+
+          <div class="hist-top">
+            <div class="hist-card">
+              <div class="muted small">Semester</div>
+              <select id="histSem" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;"></select>
+            </div>
+            <div class="hist-card">
+              <div class="muted small">Semester Total (approved)</div>
+              <div class="hist-big" id="histSemTotal">0</div>
+            </div>
+            <div class="hist-card">
+              <div class="muted small">All-Time Total (approved)</div>
+              <div class="hist-big" id="histAllTotal">0</div>
+            </div>
+          </div>
+
+          <div class="hist-scroll" style="margin-top:10px;">
+            <table class="hist-table">
+              <thead>
+                <tr>
+                  <th style="min-width:140px;">Semester</th>
+                  <th style="min-width:220px;">Event</th>
+                  <th style="min-width:160px;">Date</th>
+                  <th style="min-width:90px;">Hours</th>
+                  <th style="min-width:90px;">Status</th>
+                  <th style="min-width:260px;">Comments</th>
+                </tr>
+              </thead>
+              <tbody id="histRows">
+                <tr><td colspan="6" class="muted small">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="msg" id="msgHist" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="officerReqCard">
+      <div class="card-h">My Requirements</div>
+      <div class="card-b">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div class="muted small">Your own requirements are displayed here for reference. Completion is read-only.</div>
+          <button type="button" id="officerReqRefresh" class="secondary">Refresh</button>
+        </div>
+        <div id="officerReqStatus" class="muted small" aria-live="polite">Loading requirements…</div>
+        <div id="officerReqList" style="margin-top:12px;border:1px solid #eee;border-radius:10px;min-height:120px;">
+          <div class="muted small" style="padding:12px;">Loading…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <div class="card">
+    <div class="card-h">Calendar (click an event)</div>
+    <div class="card-b"><div id="calendar"></div></div>
+  </div>
+
+
+  <div class="card" id="personalWorkflowCard">
+    <div class="card-h">Forms &amp; Files</div>
+    <div class="card-b">
+      <div class="portal-workflow-grid">
+        <form id="dropSwapPortalForm" class="form portal-workflow-panel" autocomplete="off">
+          <h4>Drop / Swap Form</h4>
+          <label>Current sign-up
+            <select id="dropSwapSignup" required></select>
+          </label>
+          <label class="portal-check-line">
+            <input id="dropSwapFoundCoverage" type="checkbox">
+            <span>Have you found coverage?</span>
+          </label>
+          <label id="dropSwapCoverageWrap" style="display:none;">Select coverage
+            <select id="dropSwapCoverageStudent"></select>
+          </label>
+          <label>Additional details (optional)
+            <textarea id="dropSwapDetails" rows="3" placeholder="Add any information the owner should know."></textarea>
+          </label>
+          <button id="dropSwapSubmitBtn" type="submit">Submit Form</button>
+          <div class="msg" id="dropSwapMsg"></div>
+        </form>
+
+        <form id="futureAbsencePortalForm" class="form portal-workflow-panel" autocomplete="off">
+          <h4>Future Absence Form</h4>
+          <div style="margin-bottom:10px;">
+            <span id="futureAbsenceState" class="portal-status-pill">Loading…</span>
+          </div>
+          <label>Upcoming event
+            <select id="futureAbsenceEvent" required></select>
+          </label>
+          <button id="futureAbsenceSubmitBtn" type="submit">Submit Form</button>
+          <div class="msg" id="futureAbsenceMsg"></div>
+        </form>
+      </div>
+
+      <div class="portal-workflow-panel" style="margin-top:16px;">
+        <h4 style="margin-top:0;">My Portal Files</h4>
+        <div class="muted small" style="margin-bottom:10px;">Only links attached to your account appear here. They are not submitted for approval.</div>
+        <form id="portalFileForm" class="form" autocomplete="off">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label>File title
+              <input id="portalFileTitle" type="text" placeholder="Example: Medical documentation" required>
+            </label>
+            <label>Google Drive link
+              <input id="portalFileUrl" type="url" placeholder="https://drive.google.com/..." required>
+            </label>
+          </div>
+          <label>Notes (optional)
+            <input id="portalFileNotes" type="text" placeholder="Brief description">
+          </label>
+          <button id="portalFileAddBtn" type="submit">Add File Link</button>
+          <div class="msg" id="portalFileMsg"></div>
+        </form>
+        <div id="portalFileList" style="margin-top:12px;"><div class="muted small">Loading files…</div></div>
+      </div>
+
+      <div class="portal-workflow-panel" style="margin-top:16px;">
+        <h4 style="margin-top:0;">My Form Submissions</h4>
+        <div class="portal-table-wrap">
+          <table class="portal-table" style="min-width:620px;">
+            <thead><tr><th>Form</th><th>Event</th><th>Status</th><th>Owner note</th></tr></thead>
+            <tbody id="myPortalFormsRows"><tr><td colspan="4" class="muted small">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="evCard">
+    <div class="card-h">Create / Update Event</div>
+    <div class="card-b">
+      <div class="ev-scroll">
+        <form id="eventForm" class="form" autocomplete="off" onsubmit="return false;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:980px;">
+            <label>Event ID <input id="ev_id" placeholder="EVT001" required></label>
+            <label>Title <input id="ev_title" required></label>
+
+            <label>Category
+              <select id="ev_cat">
+                <option>Socials</option>
+                <option>Events</option>
+                <option>Meetings</option>
+                <option>Deadlines</option>
+                <option>Recruitment Events</option>
+              </select>
+            </label>
+
+            <label>Signup Capacity (0=unlimited) <input id="ev_cap" type="number" value="0"></label>
+
+            <label>Start <input id="ev_start" type="datetime-local" required></label>
+            <label>End <input id="ev_end" type="datetime-local"></label>
+
+            <label>Location <input id="ev_loc"></label>
+            <label>Hours Value <input id="ev_hours" type="number" step="0.25" value="0"></label>
+          </div>
+
+          <label style="margin-top:10px;">Notes
+            <input id="ev_notes">
+          </label>
+          <fieldset id="evPocFields" style="border:1px solid #e5e5e5;border-radius:10px;padding:12px 16px;margin-top:14px;background:#fafafa;min-width:0;">
+            <legend style="padding:0 8px;font-weight:600;color:#333;">Event Point of Contact (Admin POC)</legend>
+            <div class="muted small" style="margin-bottom:10px;">Enter the event contact's name and email here. Optional for socials and meetings; leave blank when no contact is assigned.</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+              <label>POC Name <input id="ev_poc_name" type="text" placeholder="Contact name" autocomplete="off"></label>
+              <label>POC Email Address <input id="ev_poc_email" type="email" placeholder="contact@example.com" autocomplete="off"></label>
+            </div>
+          </fieldset>
+
+          <div class="shift-admin">
+            <div class="shift-admin-top">
+              <label style="display:flex;align-items:center;gap:10px;margin:0;">
+                <input id="ev_hasShifts" type="checkbox" style="width:auto;">
+                <span style="font-weight:700;">This event uses shifts</span>
+              </label>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                <button id="ev_addShift" type="button" class="secondary" style="display:none;">Add shift</button>
+                <button id="ev_removeAllShifts" type="button" class="secondary" style="display:none;">Remove all shifts</button>
+              </div>
+            </div>
+
+            <div id="ev_shiftsBox" style="display:none;margin-top:10px;">
+              <label style="display:flex;align-items:center;gap:10px;margin:0 0 10px;">
+                <input id="ev_shiftsRequired" type="checkbox" style="width:auto;">
+                <span>Shift selection required (for sign-ups / requests)</span>
+              </label>
+
+              <div class="muted small" style="margin-bottom:10px;">
+                Shifts are <b>not shown on the calendar</b>. They only appear after you click an event (dropdown in the event modal).
+              </div>
+
+              <div class="shift-scroll">
+                <table class="shift-table">
+                  <thead>
+                    <tr>
+                      <th style="min-width:160px;">Shift title</th>
+                      <th style="min-width:190px;">Start</th>
+                      <th style="min-width:190px;">End</th>
+                      <th style="min-width:140px;">Capacity</th>
+                      <th style="min-width:110px;">Active</th>
+                      <th style="min-width:120px;">Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ev_shiftsBody"></tbody>
+                </table>
+              </div>
+
+              <div class="muted small" id="ev_shiftStatus" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <button type="button" id="saveEventBtn" style="margin-top: 20px;">Save Event</button>
+          <span class="msg" id="evMsg"></span>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<div id="confettiOverlay" style="display:none;position:fixed;inset:0;pointer-events:none;z-index:10001;">
+  <canvas id="confettiCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+</div>
+
+<div id="confettiModal" class="modal" style="display:none;">
+  <div class="modal-dialog" style="width:min(560px,100%);position:relative;">
+    <div class="modal-h">
+      <div id="cTitle">Success 🎉</div>
+      <button class="x" onclick="closeConfetti()">×</button>
+    </div>
+    <div class="modal-b" style="position:relative;">
+      <div id="cBody" style="position:relative;">Done.</div>
+    </div>
+    <div class="modal-f">
+      <button class="secondary" onclick="closeConfetti()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="portalPopup" class="pp-wrap" style="display:none;">
+  <div class="pp-card" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+    <div class="pp-icon" id="ppIcon" aria-hidden="true">✓</div>
+    <div class="pp-title" id="ppTitle">Done</div>
+    <div class="pp-msg" id="ppMsg">—</div>
+    <div class="pp-actions">
+      <button id="ppOk" class="pp-btn" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="eventModal" class="modal" style="display:none;">
+  <div class="modal-dialog">
+    <div class="modal-h">
+      <div id="mTitle">Event</div>
+      <button class="x" id="mClose" type="button">×</button>
+    </div>
+    <div class="modal-b">
+      <div id="mWhen"></div>
+      <div id="mWhere" class="muted"></div>
+      <div id="mDesc" class="muted"></div>
+      <div id="mCap" class="cap"></div>
+      <div id="mPocDetails" style="margin-top:12px;padding:12px;border:1px solid #eee;border-radius:8px;">
+        <strong>Admin POC</strong>
+        <div id="mPocName" class="small"></div>
+        <div id="mPocEmail" class="small"></div>
+      </div>
+
+      <div class="self-actions">
+        <div id="mShiftWrap" style="display:none; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid #ddd;">
+          <div class="muted small" style="margin-bottom:6px;">This event uses shifts:</div>
+          <label style="margin:0;">Shift
+            <select id="mShift" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;"></select>
+          </label>
+          <div class="muted small" id="mShiftHint" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="muted small" style="margin-bottom:6px;">Quick action for you (officer) on this event:</div>
+        <div class="self-row">
+          <label>Hours (optional)
+            <input id="mMyHours" type="number" step="0.25" min="0" placeholder="e.g., 2.5">
+          </label>
+          <label>Comment (optional)
+            <input id="mMyComment" type="text" placeholder="Notes…">
+          </label>
+        </div>
+        <div class="self-btns">
+          <button id="mBtnSignupMe" class="btnPrimary" type="button">Sign up (me)</button>
+          <button id="mBtnRequestMe" class="btnPrimary" type="button">Request Attendance (me)</button>
+          <span class="muted small" id="mMyStatus" style="margin-left:8px;"></span>
+        </div>
+      </div>
+
+      <div class="rosters">
+        <div>
+          <h5>Approved Attendance</h5>
+          <div class="muted small">These entries already count toward hours.</div>
+          <ul id="mApproved" class="roster"></ul>
+        </div>
+        <div>
+          <h5>Sign-ups</h5>
+          <div class="muted small">Sign-ups don’t affect hours.</div>
+          <ul id="mSignups" class="roster"></ul>
+
+          <h6 class="muted" id="waitHdr" style="display:none;margin-top:16px; margin-bottom: 4px;">Waitlist</h6>
+          <ul id="mWait" class="roster"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="secondary" id="loadToFormBtn" type="button">Load into event editor</button>
+      <button class="secondary" id="closeBtn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<script>
+/* ===== CONFIG ===== */
+const API = "https://script.google.com/macros/s/AKfycbxUUnLnZWfYGe0ZJ5NKtoLXa78qXCK-cEeCv2Ip_3Xm_XUDy-fFp-w0gShBxakcjJdCPg/exec";
+const SESSION_KEY = "portal_session_v1";
+let CURRENT_SEMESTER = "Unassigned";
+let SEMESTER_RANGES = [];
+
+/* ===== REQUIREMENTS ===== */
+const REQUIREMENT_LABELS = {
+  "2 Tailgates": "2 Tailgates",
+  "2 Regalia Shifts": "2 Regalia Shifts (fall)",
+  "1 Homecoming event": "1 Homecoming event",
+  "1 Recruitment event": "1 Recruitment event",
+  "Day of Giving": "Day of Giving",
+  "2 Socials": "2 Socials (fall)",
+  "Mid-year retreat or makeup": "Mid-year retreat or makeup",
+  "First Meeting of the Year": "First Meeting of the Year",
+  "30 Hours (fall)": "30 Hours (fall)"
+};
+
+// Legacy requirement keys are normalized so older saved checkmarks still display correctly.
+const REQUIREMENT_KEY_ALIASES = {
+  "Fall Retreat or Makeup": "Mid-year retreat or makeup",
+  "30 Hours (spring)": "30 Hours (fall)"
+};
+function canonicalRequirementKey(key){
+  const raw = String(key ?? "").trim();
+  return REQUIREMENT_KEY_ALIASES[raw] || raw;
+}
+
+/* ===== UTIL ===== */
+function _norm(v){ return String(v == null ? "" : v).trim().toLowerCase(); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m])); }
+function isTrue(v){
+  if (typeof v === "boolean") return v === true;
+  const s = String(v ?? "").trim().toLowerCase();
+  return s === "true" || s === "yes" || s === "1";
+}
+function nl2br(s){ return String(s ?? "").replace(/\n/g, "<br>"); }
+
+function getSession(){ try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "{}"); } catch(e){ return {}; } }
+function toast(el, ok, msg){ el.className = "msg " + (ok ? "ok" : "err"); el.textContent = msg || ""; }
+
+async function GET(q){
+  const r = await fetch(API + "?" + new URLSearchParams(q), { mode:"cors", cache:"no-cache" });
+  const t = await r.text();
+  try { return JSON.parse(t); } catch(e) { return { ok:false, error:"Non-JSON response", body:t }; }
+}
+async function POST(action, payload){
+  const r = await fetch(API + "?action=" + encodeURIComponent(action), {
+    method:"POST",
+    mode:"cors",
+    cache:"no-cache",
+    headers:{ "Content-Type":"text/plain;charset=utf-8" },
+    body: JSON.stringify(payload || {})
+  });
+  const t = await r.text();
+  try { return JSON.parse(t); } catch(e) { return { ok:false, error:"Non-JSON response", body:t }; }
+}
+
+async function GET_tryActions(actions, params){
+  let last = null;
+  for (const act of actions){
+    const out = await GET({ ...(params||{}), action: act });
+    last = out;
+    if (!out) continue;
+    if (out.ok === true) return out;
+    if (Array.isArray(out)) return out;
+    if (out.rows || out.data || out.shifts || out.pending || out.requests) return out;
+  }
+  return last || { ok:false, error:"No matching GET action worked" };
+}
+
+async function POST_tryActions(actions, payload){
+  let last = null;
+  for (const act of actions){
+    const out = await POST(act, payload);
+    last = out;
+    if (out && out.ok) return out;
+  }
+  return last || { ok:false, error:"No matching POST action worked" };
+}
+
+async function loadSemesterConfig(){
+  const resp = await GET({ action:"currentsemester" });
+
+  if (resp && resp.ok){
+    const current = String(resp.semester_id || resp.current_semester || "").trim();
+    if (current) CURRENT_SEMESTER = current;
+
+    if (Array.isArray(resp.ranges)) {
+      SEMESTER_RANGES = resp.ranges.filter(r => r && r.id);
+    }
+  }
+
+  return {
+    semester_id: CURRENT_SEMESTER,
+    ranges: SEMESTER_RANGES
+  };
+}
+
+function fmtDate(dt){
+  try{
+    const d = new Date(dt);
+    if(isNaN(d)) return String(dt);
+    return d.toLocaleString([], { weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+  }catch(_){ return String(dt); }
+}
+function fmtShortDate(dt){
+  try{
+    const d = new Date(dt);
+    if(isNaN(d)) return String(dt);
+    return d.toLocaleDateString([], { year:"numeric", month:"short", day:"numeric" });
+  }catch(_){ return String(dt); }
+}
+function toLocalInput(dt){
+  const d = new Date(dt);
+  if (isNaN(d)) return '';
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function safeHours(val){
+  const raw = String(val ?? "").trim();
+  if (raw === "") return null;
+  const n = Number(raw);
+  if (!isFinite(n) || n < 0) return null;
+  return n;
+}
+function greetingForNow(){
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return "Good Morning";
+  if (h >= 12 && h < 17) return "Good Afternoon";
+  if (h >= 17 && h < 22) return "Good Evening";
+  return "Don’t Stay Up Too Late";
+}
+function hoursNum(v){
+  const n = Number(v);
+  return isFinite(n) ? n : 0;
+}
+function normalizeAttendanceList(resp){
+  if (Array.isArray(resp)) return resp;
+  if (resp && Array.isArray(resp.rows)) return resp.rows;
+  if (resp && Array.isArray(resp.attendance)) return resp.attendance;
+  return [];
+}
+function isMobileCal(){
+  return window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+}
+
+/* ===== POPUP HELPERS ===== */
+const pp = {
+  wrap: () => document.getElementById("portalPopup"),
+  icon: () => document.getElementById("ppIcon"),
+  title:() => document.getElementById("ppTitle"),
+  msg:  () => document.getElementById("ppMsg"),
+  ok:   () => document.getElementById("ppOk")
+};
+function showPopup(ok, title, message){
+  const w = pp.wrap(), ic = pp.icon(), t = pp.title(), m = pp.msg();
+  if (!w || !ic || !t || !m) return;
+  ic.textContent = ok ? "✓" : "!";
+  ic.classList.toggle("bad", !ok);
+  t.textContent = title || (ok ? "Done" : "Something went wrong");
+  m.textContent = message || "";
+  w.style.display = "flex";
+}
+function hidePopup(){
+  const w = pp.wrap();
+  if (w) w.style.display = "none";
+}
+(function wirePopupClose(){
+  const okBtn = document.getElementById("ppOk");
+  const wrap  = document.getElementById("portalPopup");
+  if (okBtn) okBtn.addEventListener("click", hidePopup);
+  if (wrap)  wrap.addEventListener("click", (e)=>{ if (e.target && e.target.id === "portalPopup") hidePopup(); });
+})();
+
+/* ===== CONFETTI (FULLSCREEN) + MODAL ===== */
+let _confettiRAF = null;
+let _confettiPieces = [];
+let _confettiCtx = null;
+let _confettiCanvas = null;
+let _confettiOverlay = null;
+
+function openConfetti(title, body){
+  const t = document.getElementById("cTitle");
+  const b = document.getElementById("cBody");
+  if (t) t.textContent = title || "Success 🎉";
+  if (b) b.innerHTML = nl2br(body || "Done.");
+  const modal = document.getElementById("confettiModal");
+  if (modal) modal.style.display = "flex";
+  startConfetti();
+}
+function closeConfetti(){
+  const modal = document.getElementById("confettiModal");
+  if (modal) modal.style.display = "none";
+  stopConfetti();
+}
+function stopConfetti(){
+  if (_confettiRAF) cancelAnimationFrame(_confettiRAF);
+  _confettiRAF = null;
+  _confettiPieces = [];
+  if (_confettiCtx && _confettiCanvas){
+    try { _confettiCtx.clearRect(0,0,_confettiCanvas.width,_confettiCanvas.height); } catch(_){}
+  }
+  if (_confettiOverlay) _confettiOverlay.style.display = "none";
+}
+function startConfetti(){
+  _confettiOverlay = document.getElementById("confettiOverlay");
+  _confettiCanvas = document.getElementById("confettiCanvas");
+  if (!_confettiOverlay || !_confettiCanvas) return;
+
+  _confettiOverlay.style.display = "block";
+  _confettiCtx = _confettiCanvas.getContext("2d");
+
+  const colors = ["#ff4d6d","#ffb703","#8ecae6","#219ebc","#8338ec","#3a86ff","#06d6a0","#ffd166","#ef476f","#f72585","#4cc9f0","#b5179e"];
+
+  const resize = () => {
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const w = Math.floor(window.innerWidth * dpr);
+    const h = Math.floor(window.innerHeight * dpr);
+    if (_confettiCanvas.width !== w || _confettiCanvas.height !== h){
+      _confettiCanvas.width = w;
+      _confettiCanvas.height = h;
+    }
+    _confettiCtx.setTransform(dpr,0,0,dpr,0,0);
+  };
+  resize();
+
+  const W = () => window.innerWidth;
+  const H = () => window.innerHeight;
+
+  _confettiPieces = [];
+  const count = 260;
+
+  for (let i=0;i<count;i++){
+    const size = 3 + Math.random() * 7;
+    _confettiPieces.push({
+      x: Math.random() * W(),
+      y: -60 - Math.random() * H() * 0.9,
+      w: size * (0.8 + Math.random()*0.8),
+      h: size * (0.8 + Math.random()*1.4),
+      vy: 2.2 + Math.random() * 5.8,
+      vx: -1.8 + Math.random() * 3.6,
+      rot: Math.random() * Math.PI,
+      vr: -0.18 + Math.random() * 0.36,
+      wob: Math.random() * Math.PI * 2,
+      wobSpd: 0.02 + Math.random() * 0.06,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      alpha: 0.95
+    });
+  }
+
+  const startAt = performance.now();
+  const maxFallTime = 5500;
+
+  const loop = (now) => {
+    resize();
+    const w = W();
+    const h = H();
+
+    _confettiCtx.clearRect(0,0,w,h);
+
+    let stillVisible = false;
+
+    for (const p of _confettiPieces){
+      p.wob += p.wobSpd;
+      p.x += p.vx + Math.sin(p.wob) * 0.9;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.vx *= 0.995;
+
+      if (p.y < h + 80) stillVisible = true;
+
+      _confettiCtx.save();
+      _confettiCtx.translate(p.x, p.y);
+      _confettiCtx.rotate(p.rot);
+      _confettiCtx.globalAlpha = p.alpha;
+      _confettiCtx.fillStyle = p.color;
+      _confettiCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      _confettiCtx.restore();
+    }
+
+    const elapsed = now - startAt;
+
+    if (elapsed > maxFallTime * 0.75){
+      const t = (elapsed - maxFallTime * 0.75) / (maxFallTime * 0.25);
+      const fade = Math.max(0, 1 - t);
+      for (const p of _confettiPieces) p.alpha = 0.95 * fade;
+    }
+
+    if (!stillVisible || elapsed >= maxFallTime || _confettiOverlay.style.display !== "block"){
+      stopConfetti();
+      return;
+    }
+
+    _confettiRAF = requestAnimationFrame(loop);
+  };
+
+  if (_confettiRAF) cancelAnimationFrame(_confettiRAF);
+  _confettiRAF = requestAnimationFrame(loop);
+
+  window.addEventListener("resize", resize, { passive:true });
+}
+
+/* ===== NAME RESOLUTION ===== */
+let _studentsCache = null;
+async function getStudentsCached(){
+  if (_studentsCache) return _studentsCache;
+  const resp = await GET({ action:"students" });
+  const list = Array.isArray(resp) ? resp : (resp && Array.isArray(resp.students) ? resp.students : []);
+  _studentsCache = list;
+  return list;
+}
+function pickBestName(stu, fallbackEmail){
+  if (!stu) return String(fallbackEmail||"admin");
+  const cand =
+    stu.name || stu.student_name ||
+    stu.preferred_name || stu.preferredName ||
+    stu.full_name || stu.fullName ||
+    stu.display_name || stu.displayName ||
+    (stu.first_name || stu.firstName || stu.firstname ? `${stu.first_name||stu.firstName||stu.firstname} ${stu.last_name||stu.lastName||stu.lastname||""}`.trim() : "") ||
+    "";
+  return String(cand || "").trim() || String(fallbackEmail||"admin");
+}
+async function resolveStudentName(studentIdOrEmail){
+  const id = _norm(studentIdOrEmail);
+  const students = await getStudentsCached();
+  const match = students.find(s =>
+    _norm(s.email) === id ||
+    _norm(s.student_id) === id ||
+    _norm(s.studentId) === id ||
+    _norm(s.username) === id
+  );
+  return pickBestName(match, studentIdOrEmail);
+}
+function studentDisplayName(studentIdOrEmail){
+  const raw = String(studentIdOrEmail ?? "").trim();
+  if (!raw) return "—";
+  const id = _norm(raw);
+  const students = Array.isArray(_studentsCache) ? _studentsCache : [];
+  const match = students.find(s =>
+    _norm(s.email) === id ||
+    _norm(s.student_id) === id ||
+    _norm(s.studentId) === id ||
+    _norm(s.username) === id
+  );
+  return pickBestName(match, raw);
+}
+
+/* ===== CATEGORY → CSS CLASS ===== */
+function catClass(cat){
+  const c = String(cat || "").toLowerCase();
+  if (c.startsWith("social"))   return "cat-gold";
+  if (c.startsWith("event"))    return "cat-black";
+  if (c.startsWith("meeting"))  return "cat-purple";
+  if (c.startsWith("deadline")) return "cat-red";
+  if (c.startsWith("recruitment")) return "cat-orange";
+  return "cat-gold";
+}
+
+/* ===== ACTIVE CHECK ===== */
+function isActiveEvent(ev){
+  const a = ev?.active;
+  const s = ev?.status;
+  const v = (a != null) ? a : s;
+  if (typeof v === "boolean") return v === true;
+  return String(v || "").toLowerCase() === "true";
+}
+
+/* ===== SHIFTS (cache + UI) ===== */
+const shiftsCacheByEvent = new Map();
+const shiftMapById = new Map();
+const shiftLabelById = new Map();
+
+function shiftLabel(s){
+  if (!s) return "";
+  const title = s.shift_title || s.shiftTitle || s.title || s.name || "Shift";
+  const start = s.start || s.shift_start || s.shiftStart || s.start_time || s.startTime ||
+    s.start_local || s.startLocal || s.start_utc || s.startUTC || "";
+  const end   = s.end   || s.shift_end   || s.shiftEnd   || s.end_time   || s.endTime   ||
+    s.end_local   || s.endLocal   || s.end_utc   || s.endUTC   || "";
+  
+  if (!start) return title;
+  
+  try{
+    const d1 = new Date(start);
+    const d2 = end ? new Date(end) : null;
+    const t1 = d1.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+    const t2 = d2 ? d2.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}) : "";
+    return `${title} (${t1}${t2 ? "–"+t2 : ""})`;
+  } catch(_){ return title; }
+}
+
+function normalizeShiftsResp(resp){
+  if (!resp) return [];
+  if (Array.isArray(resp)) return resp;
+  if (Array.isArray(resp.shifts)) return resp.shifts;
+  if (Array.isArray(resp.rows)) return resp.rows;
+  if (Array.isArray(resp.data)) return resp.data;
+  if (resp.data && Array.isArray(resp.data.shifts)) return resp.data.shifts;
+  if (resp.result && Array.isArray(resp.result.shifts)) return resp.result.shifts;
+  return [];
+}
+
+function shiftsFromEventObject(eventId){
+  const evId = String(eventId || "").trim();
+  if (!evId) return [];
+
+  const ev = (eventsCache || []).find(e => String(e.event_id || e.id || "").trim() === evId) || null;
+  if (!ev) return [];
+
+  let raw = ev.shifts ?? ev.shift_list ?? ev.shiftList ?? ev.shifts_data ?? ev.shiftsData ?? null;
+  if (!raw && typeof ev.shifts_json === "string") raw = ev.shifts_json;
+  if (!raw && typeof ev.shiftsJson === "string") raw = ev.shiftsJson;
+
+  if (typeof raw === "string"){
+    const s = raw.trim();
+    if (!s) return [];
+    try { raw = JSON.parse(s); } catch(_) { return []; }
+  }
+
+  if (!Array.isArray(raw)) return [];
+
+  return raw.map((s, i)=>({
+    ...s,
+    shift_id: String(s.shift_id ?? s.shiftId ?? s.id ?? `${evId}_shift_${i+1}`).trim(),
+    event_id: String(s.event_id ?? s.eventId ?? evId).trim()
+  })).filter(s=>s.shift_id);
+}
+
+async function loadShiftsForEvent(eventId){
+  const evId = String(eventId || "").trim();
+  if (!evId) return [];
+
+  if (shiftsCacheByEvent.has(evId)) return shiftsCacheByEvent.get(evId) || [];
+
+  const resp = await GET_tryActions(
+    [ "shifts", "eventshifts", "event_shifts", "getshifts", "get_shifts", "shifts_by_event", "shiftsByEvent" ],
+    { event_id: evId }
+  );
+
+  let list = normalizeShiftsResp(resp);
+
+  if (!list || !list.length){
+    list = shiftsFromEventObject(evId);
+  }
+
+  const cleaned = (list || []).map(s => {
+    const sid = String(s.shift_id ?? s.shiftId ?? s.id ?? "").trim();
+    return { ...s, shift_id: sid, event_id: String(s.event_id ?? s.eventId ?? evId).trim() };
+  }).filter(s => s.shift_id);
+
+  shiftsCacheByEvent.set(evId, cleaned);
+
+  cleaned.forEach(s=>{
+    shiftMapById.set(s.shift_id, s);
+    shiftLabelById.set(s.shift_id, shiftLabel(s));
+  });
+
+  return cleaned;
+}
+
+function mustPickShiftForEvent(eventId){
+  const ev = (eventsCache || []).find(e => String(e.event_id||"").trim() === String(eventId||"").trim()) || null;
+  return isTrue(ev?.shifts_required) === true;
+}
+
+async function setShiftUI(prefix, eventId){
+  const wrap = document.getElementById(prefix + "ShiftWrap");
+  const sel  = document.getElementById(prefix + "Shift");
+  const hint = document.getElementById(prefix + "ShiftHint");
+  if (!wrap || !sel) return;
+
+  sel.innerHTML = "";
+  if (hint) hint.textContent = "";
+
+  const evId = String(eventId || "").trim();
+  if (!evId){
+    wrap.style.display = "none";
+    return;
+  }
+
+  const shifts = await loadShiftsForEvent(evId);
+
+  if (!shifts.length){
+    wrap.style.display = "none";
+    return;
+  }
+
+  wrap.style.display = "block";
+
+  const required = mustPickShiftForEvent(evId);
+  if (required){
+    sel.appendChild(new Option("Select a shift…", ""));
+  } else {
+    sel.appendChild(new Option("No shift (not required)", ""));
+  }
+
+  shifts.forEach(s=>{
+    const opt = document.createElement("option");
+    opt.value = s.shift_id;
+    opt.textContent = shiftLabelById.get(s.shift_id) || shiftLabel(s);
+    sel.appendChild(opt);
+  });
+
+  if (hint){
+    hint.textContent = required
+      ? "Shift selection is required for this event."
+      : "Optional — pick a shift if you want your sign-up/request tied to a specific shift.";
+  }
+}
+
+async function setModalShiftUI(eventId){
+  const wrap = document.getElementById("mShiftWrap");
+  const sel  = document.getElementById("mShift");
+  const hint = document.getElementById("mShiftHint");
+  if (!wrap || !sel) return;
+
+  sel.innerHTML = "";
+  if (hint) hint.textContent = "";
+
+  const evId = String(eventId || "").trim();
+  if (!evId){
+    wrap.style.display = "none";
+    return;
+  }
+
+  const shifts = await loadShiftsForEvent(evId);
+
+  if (!shifts.length){
+    wrap.style.display = "none";
+    return;
+  }
+
+  wrap.style.display = "block";
+  const required = mustPickShiftForEvent(evId);
+
+  if (required){
+    sel.appendChild(new Option("Select a shift…", ""));
+  } else {
+    sel.appendChild(new Option("No shift (not required)", ""));
+  }
+
+  shifts.forEach(s=>{
+    const opt = document.createElement("option");
+    opt.value = s.shift_id;
+    opt.textContent = shiftLabelById.get(s.shift_id) || shiftLabel(s);
+    sel.appendChild(opt);
+  });
+
+  if (hint){
+    hint.textContent = required
+      ? "Shift selection is required for this event."
+      : "Optional — pick a shift if you want this tied to a shift.";
+  }
+}
+
+function getSelectedShift(prefix){
+  const wrap = document.getElementById(prefix + "ShiftWrap");
+  const sel  = document.getElementById(prefix + "Shift");
+  if (!wrap || !sel || wrap.style.display === "none") return null;
+  const v = String(sel.value || "").trim();
+  return v || null;
+}
+
+function modalSelectedShift(){
+  const wrap = document.getElementById("mShiftWrap");
+  const sel  = document.getElementById("mShift");
+  if (!wrap || !sel || wrap.style.display === "none") return null;
+  const v = String(sel.value || "").trim();
+  return v || null;
+}
+
+/* ===== SHIFT EDITOR (Create/Edit) ===== */
+let _shiftEditorWired = false;
+let _shiftEditorRemoveAllFlag = false;
+
+function _eventIsSingleDay(){
+  const s = document.getElementById("ev_start")?.value || "";
+  const e = document.getElementById("ev_end")?.value || "";
+  if (!s) return false;
+  const sd = s.slice(0,10);
+  const ed = (e ? e.slice(0,10) : sd);
+  return sd && ed && sd === ed;
+}
+function _eventBaseDate(){
+  const s = document.getElementById("ev_start")?.value || "";
+  return s ? s.slice(0,10) : "";
+}
+function _timeFromISO(dt){
+  if (!dt) return "";
+  const d = new Date(dt);
+  if (isNaN(d)) return "";
+  const p = n => String(n).padStart(2,"0");
+  return `${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function _isoFromBaseDateAndTime(baseDate, hhmm){
+  if (!baseDate || !hhmm) return "";
+  const local = `${baseDate}T${hhmm}`;
+  const d = new Date(local);
+  if (isNaN(d)) return "";
+  return d.toISOString();
+}
+
+function normalizeShiftForEditor(s, fallbackEventId){
+  if (!s) return null;
+
+  const title = s.title ?? s.name ?? s.shift_title ?? s.shiftTitle ?? s.label ?? "";
+  const startRaw = s.start ?? s.shift_start ?? s.shiftStart ?? s.start_time ?? s.startTime ??
+    s.start_local ?? s.startLocal ?? s.start_utc ?? s.startUTC ?? "";
+  const endRaw = s.end ?? s.shift_end ?? s.shiftEnd ?? s.end_time ?? s.endTime ??
+    s.end_local ?? s.endLocal ?? s.end_utc ?? s.endUTC ?? "";
+  const capRaw = s.capacity ?? s.cap ?? s.max ?? s.max_capacity ?? s.maxCapacity ?? 0;
+  const activeRaw = (s.active != null ? s.active :
+    (s.is_active != null ? s.is_active :
+      (s.isActive != null ? s.isActive : true)));
+  const shift_id = String(s.shift_id ?? s.shiftId ?? s.id ?? s._id ?? "").trim();
+  const event_id = String(s.event_id ?? s.eventId ?? fallbackEventId ?? "").trim();
+
+  return {
+    shift_id,
+    event_id,
+    title: String(title || "").trim(),
+    start: startRaw,
+    end: endRaw,
+    capacity: (capRaw === "" || capRaw == null) ? 0 : Number(capRaw),
+    active: isTrue(activeRaw)
+  };
+}
+
+function toLocalInputSafe(dt){
+  if (!dt) return "";
+  if (typeof dt === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dt)) return dt.slice(0,16);
+  const d = new Date(dt);
+  if (isNaN(d)) return "";
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function wireShiftEditor(){
+  if (_shiftEditorWired) return;
+  _shiftEditorWired = true;
+
+  const has = document.getElementById("ev_hasShifts");
+  const box = document.getElementById("ev_shiftsBox");
+  const add = document.getElementById("ev_addShift");
+  const remAll = document.getElementById("ev_removeAllShifts");
+
+  if (!has || !box || !add || !remAll) return;
+
+  const setVisible = (on)=>{
+    box.style.display = on ? "block" : "none";
+    add.style.display = on ? "inline-flex" : "none";
+    remAll.style.display = on ? "inline-flex" : "none";
+    if (!on){
+      _shiftEditorRemoveAllFlag = false;
+    }
+  };
+
+  has.addEventListener("change", ()=> setVisible(has.checked));
+  add.addEventListener("click", ()=> addShiftRow());
+
+  remAll.addEventListener("click", ()=>{
+    const tbody = document.getElementById("ev_shiftsBody");
+    if (tbody) tbody.innerHTML = "";
+    _shiftEditorRemoveAllFlag = true;
+    const st = document.getElementById("ev_shiftStatus");
+    if (st) st.textContent = "All shift rows removed. Save Event to apply this change.";
+  });
+
+  setVisible(false);
+}
+
+function makeAutoShiftId(idx){ return `TEMP_SHF_${Date.now()}_${idx}`; }
+
+function addShiftRow(data){
+  const tbody = document.getElementById("ev_shiftsBody");
+  if (!tbody) return;
+
+  const evId = String(document.getElementById("ev_id")?.value || "").trim();
+  const norm = data ? normalizeShiftForEditor(data, evId) : null;
+
+  const sid = String(norm?.shift_id || "").trim();
+  const title = norm?.title || "";
+  const cap = isFinite(norm?.capacity) ? Number(norm.capacity) : 0;
+  const active = (norm?.active == null) ? true : !!norm.active;
+
+  const singleDay = _eventIsSingleDay();
+  const baseDate = _eventBaseDate();
+
+  const startDT = norm?.start ? toLocalInputSafe(norm.start) : "";
+  const endDT   = norm?.end   ? toLocalInputSafe(norm.end)   : "";
+
+  const startTime = norm?.start ? _timeFromISO(norm.start) : "";
+  const endTime   = norm?.end   ? _timeFromISO(norm.end)   : "";
+
+  const tr = document.createElement("tr");
+  tr.dataset.shiftId = sid;
+  if (singleDay && baseDate) tr.dataset.baseDate = baseDate;
+
+  const startCell = singleDay
+    ? `<input type="time" data-k="start_time" value="${esc(startTime)}">`
+    : `<input type="datetime-local" data-k="start_dt" value="${esc(startDT)}">`;
+
+  const endCell = singleDay
+    ? `<input type="time" data-k="end_time" value="${esc(endTime)}">`
+    : `<input type="datetime-local" data-k="end_dt" value="${esc(endDT)}">`;
+
+  tr.innerHTML = `
+    <td><input type="text" data-k="title" placeholder="e.g., Setup / Check-in" value="${esc(title)}"></td>
+    <td>${startCell}</td>
+    <td>${endCell}</td>
+    <td><input type="number" data-k="capacity" value="${esc(String(isFinite(cap)?cap:0))}" min="0"></td>
+    <td style="text-align:left;">
+      <label style="display:flex;align-items:center;gap:8px;margin:0;">
+        <input type="checkbox" data-k="active" ${active ? "checked" : ""} style="width:auto;">
+        <span class="muted small">active</span>
+      </label>
+    </td>
+    <td><button type="button" class="secondary" data-act="rm">Remove</button></td>
+  `;
+
+  tr.querySelector('[data-act="rm"]')?.addEventListener("click", ()=> tr.remove());
+  tbody.appendChild(tr);
+
+  _shiftEditorRemoveAllFlag = false;
+  const st = document.getElementById("ev_shiftStatus");
+  if (st) st.textContent = "Editing shifts…";
+}
+
+function setShiftEditorFromEvent(eventId, shifts, shiftsRequired){
+  const has = document.getElementById("ev_hasShifts");
+  const req = document.getElementById("ev_shiftsRequired");
+  const box = document.getElementById("ev_shiftsBox");
+  const add = document.getElementById("ev_addShift");
+  const remAll = document.getElementById("ev_removeAllShifts");
+  const tbody = document.getElementById("ev_shiftsBody");
+  const st = document.getElementById("ev_shiftStatus");
+
+  if (!has || !req || !box || !tbody || !add || !remAll) return;
+
+  const shouldEnable = !!(shiftsRequired || (Array.isArray(shifts) && shifts.length));
+  has.checked = shouldEnable;
+  box.style.display = shouldEnable ? "block" : "none";
+  add.style.display = shouldEnable ? "inline-flex" : "none";
+  remAll.style.display = shouldEnable ? "inline-flex" : "none";
+  req.checked = !!shiftsRequired;
+
+  tbody.innerHTML = "";
+  _shiftEditorRemoveAllFlag = false;
+
+  if (Array.isArray(shifts) && shifts.length){
+    shifts.forEach(s=> addShiftRow(s));
+    if (st) st.textContent = `Loaded ${shifts.length} shift(s).`;
+  } else {
+    if (st) st.textContent = shouldEnable ? "No shifts loaded yet. Add shifts if needed." : "";
+  }
+}
+
+function readShiftEditor(){
+  const has = document.getElementById("ev_hasShifts");
+  const req = document.getElementById("ev_shiftsRequired");
+  const tbody = document.getElementById("ev_shiftsBody");
+  const evId = String(document.getElementById("ev_id")?.value || "").trim();
+
+  const enabled = !!(has && has.checked);
+  const required = !!(req && req.checked);
+  if (!enabled) return { enabled:false, required:false, shifts:[], removeAll:false };
+
+  const singleDay = _eventIsSingleDay();
+  const baseDate = _eventBaseDate();
+
+  const rows = tbody ? [...tbody.querySelectorAll("tr")] : [];
+  let autoIdx = 0;
+
+  const shifts = rows.map(tr=>{
+    const title = tr.querySelector('[data-k="title"]')?.value || "";
+    const capacity = Number(tr.querySelector('[data-k="capacity"]')?.value || 0);
+    const active = !!tr.querySelector('[data-k="active"]')?.checked;
+
+    let startISO = "";
+    let endISO = "";
+
+    if (singleDay){
+      const bd = tr.dataset.baseDate || baseDate;
+      const st = tr.querySelector('[data-k="start_time"]')?.value || "";
+      const en = tr.querySelector('[data-k="end_time"]')?.value || "";
+      startISO = _isoFromBaseDateAndTime(bd, st);
+      endISO   = _isoFromBaseDateAndTime(bd, en);
+    } else {
+      const stLocal = tr.querySelector('[data-k="start_dt"]')?.value || "";
+      const enLocal = tr.querySelector('[data-k="end_dt"]')?.value || "";
+      startISO = stLocal ? new Date(stLocal).toISOString() : "";
+      endISO   = enLocal ? new Date(enLocal).toISOString() : "";
+    }
+
+    const any = (String(title).trim() || startISO || endISO || (Number(capacity)||0) > 0);
+    if (!any) return null;
+
+    let sid = String(tr.dataset.shiftId || "").trim();
+    if (!sid){
+      sid = makeAutoShiftId(autoIdx);
+      autoIdx++;
+    }
+
+    return {
+      shift_id: sid,
+      title: String(title).trim(),
+      start: startISO,
+      end: endISO,
+      capacity: isFinite(capacity) ? capacity : 0,
+      active
+    };
+  }).filter(Boolean);
+
+  return { enabled:true, required, shifts, removeAll: !!_shiftEditorRemoveAllFlag };
+}
+
+function clearShiftEditorUI(){
+  const has = document.getElementById("ev_hasShifts");
+  const req = document.getElementById("ev_shiftsRequired");
+  const box = document.getElementById("ev_shiftsBox");
+  const add = document.getElementById("ev_addShift");
+  const remAll = document.getElementById("ev_removeAllShifts");
+  const tbody = document.getElementById("ev_shiftsBody");
+  const st = document.getElementById("ev_shiftStatus");
+
+  if (has) has.checked = false;
+  if (req) req.checked = false;
+  if (box) box.style.display = "none";
+  if (add) add.style.display = "none";
+  if (remAll) remAll.style.display = "none";
+  if (tbody) tbody.innerHTML = "";
+  if (st) st.textContent = "";
+  _shiftEditorRemoveAllFlag = false;
+}
+
+/* ===== STATE ===== */
+let currentOfficerId = null;
+let eventsCache = [];
+let activeEventsCache = [];
+let calendarInstance = null;
+
+function nextEventIdFromCache(){
+  const ids = (eventsCache || [])
+    .map(ev => String(ev?.event_id ?? ev?.id ?? ev?.eventId ?? "").trim())
+    .filter(Boolean);
+
+  if (!ids.length) return "EVT001";
+
+  let bestPrefix = "EVT";
+  let maxNum = 0;
+  let found = false;
+
+  for (const id of ids){
+    const m = id.match(/^([A-Za-z]+)(\d+)$/);
+    if (!m) continue;
+    const prefix = m[1];
+    const num = parseInt(m[2], 10);
+    if (!isFinite(num)) continue;
+    if (!found){
+      bestPrefix = prefix || bestPrefix;
+      maxNum = num;
+      found = true;
+    } else if (num > maxNum){
+      maxNum = num;
+      bestPrefix = prefix || bestPrefix;
+    }
+  }
+
+  if (!found) return "EVT001";
+
+  const next = maxNum + 1;
+  const padded = String(next).padStart(3, "0");
+  return `${bestPrefix}${padded}`;
+}
+function autofillEventIdIfEmpty(){
+  const el = document.getElementById("ev_id");
+  if (!el) return;
+  if (String(el.value || "").trim() !== "") return;
+  el.value = nextEventIdFromCache();
+}
+
+/* ===== BOOT ===== */
+(async function(){
+  try{
+    await loadSemesterConfig();
+
+    const meHoursSub = document.getElementById("meHoursSub");
+    if (meHoursSub) meHoursSub.textContent = CURRENT_SEMESTER;
+
+    const sess = getSession();
+
+    // This is the Officer interface; existing login and session handling stay unchanged.
+    if (String(sess.role || "").trim().toLowerCase() !== "officer") {
+      showPopup(false, "Officer access required", "Please sign in with an Officer account to use this page.");
+      return;
+    }
+
+    currentOfficerId = String(sess.username || sess.student_id || sess.studentId || sess.email || "").trim();
+
+    if (!currentOfficerId){
+      const g = document.getElementById("officerGreet");
+      const n = document.getElementById("officerName");
+      if (g) g.textContent = "Session expired";
+      if (n) n.textContent = "Please go back and log in again.";
+      showPopup(false, "Session expired", "Your login could not be identified. Please log in again before submitting any requests.");
+      return;
+    }
+
+    const g = document.getElementById("officerGreet");
+    const n = document.getElementById("officerName");
+    if (g) g.textContent = greetingForNow();
+    if (n) n.textContent = await resolveStudentName(currentOfficerId);
+
+    wireShiftEditor();
+
+    const evResp = await GET_tryActions(["events","getevents","get_events","listevents","list_events"], {});
+    eventsCache = Array.isArray(evResp) ? evResp
+      : (evResp && Array.isArray(evResp.events) ? evResp.events
+        : (evResp?.data?.events || []));
+
+    activeEventsCache = (eventsCache || []).filter(isActiveEvent);
+
+    fillEventSelects(activeEventsCache);
+    buildCalendar(eventsCache);
+
+    const reqSel = document.getElementById("reqEvent");
+    const suSel  = document.getElementById("signupEvent");
+    const reqFirst = reqSel ? (reqSel.value || "") : "";
+    const suFirst  = suSel ? (suSel.value || "") : "";
+
+    if (reqSel) reqSel.addEventListener("change", async (e)=> setShiftUI("req", e.target.value));
+    if (suSel)  suSel.addEventListener("change", async (e)=> setShiftUI("su", e.target.value));
+
+    if (reqFirst) await loadShiftsForEvent(reqFirst);
+    if (suFirst)  await loadShiftsForEvent(suFirst);
+
+    await setShiftUI("req", reqFirst);
+    await setShiftUI("su", suFirst);
+
+    autofillEventIdIfEmpty();
+
+    const reqRefreshBtn = document.getElementById("officerReqRefresh");
+    if (reqRefreshBtn) reqRefreshBtn.addEventListener("click", refreshOfficerRequirements);
+    await refreshOfficerRequirements();
+
+    const saveBtn = document.getElementById("saveEventBtn");
+    if (saveBtn) saveBtn.addEventListener("click", saveEvent);
+
+    const meRefresh = document.getElementById("btnMeRefresh");
+    if (meRefresh) meRefresh.addEventListener("click", refreshMe);
+
+    const formReq = document.getElementById("formRequest");
+    if (formReq) formReq.addEventListener("submit", submitMyRequest);
+
+    const formSu = document.getElementById("formSignup");
+    if (formSu) formSu.addEventListener("submit", submitMySignup);
+
+    await initPersonalPortalTools(currentOfficerId);
+    await refreshMe();
+  }catch(err){
+    console.error("BOOT failed:", err);
+    showPopup(false, "Startup error", String(err?.message || err));
+  }
+})();
+
+/* ===== Quick actions ===== */
+function fillEventSelects(activeEvents){
+  const reqSel = document.getElementById("reqEvent");
+  const btnReq = document.getElementById("btnReq");
+
+  const reqList = [...(activeEvents||[])].sort((a,b)=>{
+    const ta = Date.parse(a.start); const tb = Date.parse(b.start);
+    if (isNaN(ta) && isNaN(tb)) return 0;
+    if (isNaN(ta)) return 1;
+    if (isNaN(tb)) return -1;
+    return tb - ta;
+  });
+
+  reqSel.innerHTML = "";
+  if (!reqList.length){
+    reqSel.appendChild(new Option("No active events available",""));
+    reqSel.disabled = true; btnReq.disabled = true;
+  } else {
+    reqSel.disabled = false; btnReq.disabled = false;
+    reqList.forEach(ev => reqSel.appendChild(new Option(`${ev.title} — ${fmtDate(ev.start)}`, ev.event_id)));
+  }
+
+  const suSel  = document.getElementById("signupEvent");
+  const btnSu  = document.getElementById("btnSignup");
+  const now = Date.now();
+  const upcoming = (activeEvents||[]).filter(ev => {
+    const t = Date.parse(ev.start);
+    return !isNaN(t) && t >= now - 86400000;
+  }).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+
+  suSel.innerHTML = "";
+  if (!upcoming.length){
+    suSel.appendChild(new Option("No upcoming events",""));
+    suSel.disabled = true; btnSu.disabled = true;
+  } else {
+    suSel.disabled = false; btnSu.disabled = false;
+    upcoming.forEach(ev => {
+      const capTxt = ev.signup_capacity ? ` (${ev.signup_capacity} cap)` : "";
+      suSel.appendChild(new Option(`${ev.title} — ${fmtDate(ev.start)}${capTxt}`, ev.event_id));
+    });
+  }
+}
+
+async function submitMyRequest(e){
+  e.preventDefault();
+  const msgEl = document.getElementById("msgReq");
+  msgEl.textContent = "";
+
+  const evId = document.getElementById("reqEvent").value;
+  if (!evId){
+    toast(msgEl, false, "Please choose an event.");
+    return;
+  }
+
+  const selectedEvent = findEventById(evId);
+  if (!selectedEvent || !isActiveEvent(selectedEvent)){
+    toast(msgEl, false, "This event is no longer available for attendance requests.");
+    showPopup(false, "Event inactive", "Attendance requests are closed for this event.");
+    return;
+  }
+
+  const shiftIdRaw = getSelectedShift("req");
+  const shiftId = (shiftIdRaw && String(shiftIdRaw).trim()) ? String(shiftIdRaw).trim() : null;
+
+  if (mustPickShiftForEvent(evId) && !shiftId){
+    toast(msgEl, false, "Please select a shift.");
+    showPopup(false, "Missing shift", "This event requires a shift selection.");
+    return;
+  }
+
+  const btn = document.getElementById("btnReq");
+  btn.disabled = true;
+  toast(msgEl, true, "Submitting…");
+
+  const requestedHours = safeHours(document.getElementById("reqHours").value);
+
+  const out = await POST_tryActions(
+    ["request","attendance_request","submitrequest","submit_request","newrequest","new_request"],
+    {
+      student_id: currentOfficerId,
+      event_id: evId,
+      shift_id: shiftId,
+      shift: shiftId,
+      shiftId: shiftId,
+      requested_hours: requestedHours,
+      comment: (document.getElementById("reqComment").value || "").trim(),
+      notify: true,
+      source: "portal_officer",
+      current_semester: CURRENT_SEMESTER
+    }
+  );
+
+  if (out && out.ok){
+    toast(msgEl, true, "Request submitted!");
+    openConfetti("Request submitted", requestedHours == null ? "Your attendance request was submitted." : `Your attendance request was submitted.\nRequested hours: ${requestedHours}`);
+    document.getElementById("reqHours").value = "";
+    document.getElementById("reqComment").value = "";
+    await refreshMe();
+  } else {
+    const err = (out && (out.error || out.message)) || "Request failed";
+    toast(msgEl, false, err);
+    showPopup(false, "Request failed", err);
+  }
+  btn.disabled = false;
+}
+
+async function submitMySignup(e){
+  e.preventDefault();
+  const msgEl = document.getElementById("msgSignup");
+  msgEl.textContent = "";
+
+  const evId = document.getElementById("signupEvent").value;
+  if (!evId){
+    toast(msgEl, false, "Please choose an event.");
+    return;
+  }
+
+  const selectedEvent = findEventById(evId);
+  if (!selectedEvent || !isActiveEvent(selectedEvent)){
+    toast(msgEl, false, "This event is no longer available for sign-up.");
+    showPopup(false, "Event inactive", "Sign-ups are closed for this event.");
+    return;
+  }
+
+  const shiftIdRaw = getSelectedShift("su");
+  const shiftId = (shiftIdRaw && String(shiftIdRaw).trim()) ? String(shiftIdRaw).trim() : null;
+
+  if (mustPickShiftForEvent(evId) && !shiftId){
+    toast(msgEl, false, "Please select a shift.");
+    showPopup(false, "Missing shift", "This event requires a shift selection.");
+    return;
+  }
+
+  const btn = document.getElementById("btnSignup");
+  btn.disabled = true;
+  toast(msgEl, true, "Submitting…");
+
+  const requestedHours = safeHours(document.getElementById("suHours").value);
+
+  const out = await POST_tryActions(
+    ["signup","event_signup","sign_up","submitSignup","submit_signup","newsignup","new_signup"],
+    {
+      student_id: currentOfficerId,
+      event_id: evId,
+      shift_id: shiftId,
+      shift: shiftId,
+      shiftId: shiftId,
+      created_by: "officer",
+      actor_id: currentOfficerId,
+      requested_hours: requestedHours,
+      comment: (document.getElementById("suComment").value || "").trim(),
+      notify: true,
+      source: "portal_officer",
+      current_semester: CURRENT_SEMESTER
+    }
+  );
+
+  if (out && out.ok){
+    const statusTxt = out.status === "accepted" ? "confirmed ✅" : "submitted ✅";
+    toast(msgEl, true, `Sign-up ${statusTxt}`);
+    openConfetti("Signed up", requestedHours == null ? `You are ${statusTxt}.` : `You are ${statusTxt}.\nRequested hours: ${requestedHours}`);
+    document.getElementById("suHours").value = "";
+    document.getElementById("suComment").value = "";
+    await refreshMe();
+  } else {
+    const err = (out && (out.error || out.message)) || "Sign-up failed";
+    toast(msgEl, false, err);
+    showPopup(false, "Sign-up failed", err);
+  }
+  btn.disabled = false;
+}
+
+/* =========================
+   MY HISTORY
+   ========================= */
+let _meHistAttendance = [];
+let _meHistRequests = [];
+let _meHistFull = [];
+let _meHistWired = false;
+
+function meHist_cleanSemesterLabel(x){
+  const s = String(x || "").trim();
+  return s || "Unknown";
+}
+function meHist_normalizeStatus(raw){
+  const s = String(raw ?? "").trim().toLowerCase();
+  if (s.includes("pend")) return "pending";
+  if (s.includes("deny") || s.includes("reject")) return "denied";
+  if (s.includes("approv") || s.includes("accept")) return "approved";
+  return s;
+}
+function meHist_statusIconForRow(row){
+  if (row?._type === "attendance") return "✅";
+  const s = meHist_normalizeStatus(row.status || row.request_status || row.state);
+  if (s === "pending") return "⚠️";
+  if (s === "denied") return "❌";
+  if (s === "approved") return "✅";
+  return "⚠️";
+}
+function meHist_rowSemester(row){
+  return meHist_cleanSemesterLabel(row.semester_id || row.semester || row.current_semester || "");
+}
+function meHist_rowEventTitle(row){
+  const base = row.event_title || row.title || "—";
+  const sid = String(row.shift_id ?? row.shiftId ?? "").trim();
+  const sl = sid ? (shiftLabelById.get(sid) || sid) : "";
+  return sl ? `${base} (shift: ${sl})` : base;
+}
+function meHist_rowEventStart(row){
+  return row.event_start || row.start || row.event_date || row.created_at || row.timestamp || "";
+}
+function meHist_rowEventDateForDisplay(row){
+  const dt = meHist_rowEventStart(row);
+  return dt ? fmtDate(dt) : "—";
+}
+function meHist_rowHoursForDisplay(row){
+  return row._type === "attendance"
+    ? hoursNum(row.hours_awarded ?? row.hours ?? row.awarded_hours ?? 0)
+    : hoursNum(row.requested_hours ?? row.hours_requested ?? row.hours ?? 0);
+}
+function meHist_rowComment(row){
+  return row.comments || row.comment || row.notes || "";
+}
+function meHist_renderHistory(semester){
+  const tbody = document.getElementById("histRows");
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+
+  const rows = (_meHistFull || []).filter(r => meHist_rowSemester(r) === semester);
+
+  if (!rows.length){
+    tbody.innerHTML = `<tr><td colspan="6" class="muted small">No history in this semester.</td></tr>`;
+    return;
+  }
+
+  rows.sort((a,b)=> {
+    const da = Date.parse(meHist_rowEventStart(a) || "");
+    const db = Date.parse(meHist_rowEventStart(b) || "");
+    return (isNaN(db)?0:db) - (isNaN(da)?0:da);
+  });
+
+  rows.forEach(r=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="tag">${esc(meHist_rowSemester(r))}</span></td>
+      <td>${esc(meHist_rowEventTitle(r))}</td>
+      <td>${esc(meHist_rowEventDateForDisplay(r))}</td>
+      <td>${esc(String(meHist_rowHoursForDisplay(r)))}</td>
+      <td><span class="emoji-bg">${esc(meHist_statusIconForRow(r))}</span></td>
+      <td>${esc(meHist_rowComment(r))}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function meHist_getMyRequests(){
+  const resp = await GET({ action:"myrequests", student_id:currentOfficerId });
+  if (!resp || resp.ok === false){
+    return { ok:false, error: resp?.error || resp?.message || "Failed to load requests", rows:[] };
+  }
+  return { ok:true, rows:Array.isArray(resp.rows) ? resp.rows : (Array.isArray(resp) ? resp : []) };
+}
+
+async function refreshMe(){
+  const msgHist = document.getElementById("msgHist");
+  if (msgHist) msgHist.textContent = "";
+
+  const hist = await GET({ action:"attendance", student_id: currentOfficerId });
+  const attRows = normalizeAttendanceList(hist);
+
+  _meHistAttendance = (attRows || []).map(r=>{
+    const ev = (eventsCache || []).find(e => String(e.event_id||"").trim() === String(r.event_id||r.eventId||"").trim()) || null;
+    const sem = String(r.semester_id || r.semester || r.current_semester || "").trim() || String(CURRENT_SEMESTER);
+    return {
+      ...r,
+      _type: "attendance",
+      status: "approved",
+      semester_id: sem,
+      event_title: r.event_title || ev?.title || r.title || r.event_id || "—",
+      event_start: r.event_start || ev?.start || r.start || r.recorded_at || ""
+    }
+  });
+
+  const reqResp = await meHist_getMyRequests();
+  _meHistRequests = (reqResp.ok ? reqResp.rows : []).map(r=>{
+    const evId = String(r.event_id ?? r.eventId ?? r.event ?? "").trim();
+    const ev = (eventsCache || []).find(e => String(e.event_id||"").trim() === evId) || null;
+    const sem = String(r.semester_id || r.semester || r.current_semester || "").trim() || (ev?.semester_id || CURRENT_SEMESTER);
+    return {
+      ...r,
+      _type: "request",
+      semester_id: sem,
+      event_title: r.event_title || ev?.title || r.title || evId || "—",
+      event_start: r.event_start || ev?.start || r.start || r.created_at || ""
+    }
+  });
+
+  const attKeys = new Set(_meHistAttendance.map(a => {
+    const eId = String(a.event_id || a.eventId || "").trim();
+    const sId = String(a.shift_id || a.shiftId || "").trim();
+    return eId + "::" + sId;
+  }));
+
+  _meHistRequests = _meHistRequests.filter(r => {
+    const eId = String(r.event_id || r.eventId || r.event || "").trim();
+    const sId = String(r.shift_id || r.shiftId || "").trim();
+    return !attKeys.has(eId + "::" + sId);
+  });
+
+  _meHistFull = [..._meHistAttendance, ..._meHistRequests];
+
+  const semAtt = _meHistAttendance.filter(r => meHist_rowSemester(r) === CURRENT_SEMESTER);
+  const semTotal = semAtt.reduce((acc,r)=> acc + hoursNum(r.hours_awarded ?? r.hours ?? r.awarded_hours ?? 0), 0);
+  document.getElementById("meHoursTotal").textContent = (Math.round(semTotal*100)/100).toString();
+  document.getElementById("meHoursSub").textContent = CURRENT_SEMESTER;
+
+  const allTotal = _meHistAttendance.reduce((acc,r)=> acc + hoursNum(r.hours_awarded ?? r.hours ?? r.awarded_hours ?? 0), 0);
+
+  const semSet = new Set((_meHistFull || []).map(meHist_rowSemester));
+  SEMESTER_RANGES.forEach(r => {
+    const id = String(r && r.id || "").trim();
+    if (id) semSet.add(id);
+  });
+  semSet.add(CURRENT_SEMESTER);
+  const semesters = [...semSet].filter(Boolean);
+
+  function semMaxDate(sem){
+    const rows = (_meHistFull || []).filter(r => meHist_rowSemester(r) === sem);
+    let best = 0;
+    rows.forEach(r=>{
+      const t = Date.parse(meHist_rowEventStart(r) || "");
+      if (!isNaN(t) && t > best) best = t;
+    });
+    return best || 0;
+  }
+  semesters.sort((a,b)=>{
+    if (a === CURRENT_SEMESTER && b !== CURRENT_SEMESTER) return -1;
+    if (b === CURRENT_SEMESTER && a !== CURRENT_SEMESTER) return 1;
+    return semMaxDate(b) - semMaxDate(a);
+  });
+
+  const sel = document.getElementById("histSem");
+  if (sel){
+    const current = sel.value || CURRENT_SEMESTER;
+    sel.innerHTML = semesters.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    sel.value = semesters.includes(current) ? current : CURRENT_SEMESTER;
+
+    if (!_meHistWired){
+      sel.addEventListener("change", ()=>{
+        const chosen = sel.value;
+        const semApproved = _meHistAttendance.filter(r => meHist_rowSemester(r) === chosen);
+        const semTot = semApproved.reduce((acc,r)=> acc + hoursNum(r.hours_awarded ?? r.hours ?? r.awarded_hours ?? 0), 0);
+        document.getElementById("histSemTotal").textContent = (Math.round(semTot*100)/100).toString();
+        document.getElementById("histAllTotal").textContent = (Math.round(allTotal*100)/100).toString();
+        meHist_renderHistory(chosen);
+      });
+      _meHistWired = true;
+    }
+
+    const chosen = sel.value || CURRENT_SEMESTER;
+    const chosenApproved = _meHistAttendance.filter(r => meHist_rowSemester(r) === chosen);
+    const chosenTot = chosenApproved.reduce((acc,r)=> acc + hoursNum(r.hours_awarded ?? r.hours ?? r.awarded_hours ?? 0), 0);
+
+    document.getElementById("histSemTotal").textContent = (Math.round(chosenTot*100)/100).toString();
+    document.getElementById("histAllTotal").textContent = (Math.round(allTotal*100)/100).toString();
+    meHist_renderHistory(chosen);
+  }
+
+  if (!reqResp.ok && msgHist){
+    msgHist.className = "msg err";
+    msgHist.textContent = `Requests not loading: ${reqResp.error || "unknown error"}`;
+  } else if (msgHist){
+    msgHist.className = "msg";
+    msgHist.textContent = "";
+  }
+}
+
+/* ===== Calendar ===== */
+function buildCalendar(events){
+  const el = document.getElementById("calendar");
+  if (!el) return;
+  if (!window.FullCalendar || !window.FullCalendar.Calendar){
+    return setTimeout(() => buildCalendar(events), 150);
+  }
+
+  const fcEvents = (events || []).map(ev => {
+    const category = ev.category || ev.type || "";
+    return {
+      id: String(ev.event_id),
+      title: ev.title,
+      start: ev.start,
+      end: ev.end || null,
+      classNames: [catClass(category)],
+      extendedProps: { ...ev, category }
+    };
+  });
+
+  const desiredView = isMobileCal() ? "listWeek" : "dayGridMonth";
+  const desiredRight = isMobileCal()
+    ? "listWeek,dayGridMonth"
+    : "dayGridMonth,timeGridWeek,timeGridDay,listWeek";
+
+  if (calendarInstance){
+    calendarInstance.removeAllEvents();
+    fcEvents.forEach(evt => calendarInstance.addEvent(evt));
+    const currentView = calendarInstance.view && calendarInstance.view.type;
+    if (currentView !== desiredView) calendarInstance.changeView(desiredView);
+    calendarInstance.setOption("headerToolbar", { left:"prev,next today", center:"title", right:desiredRight });
+    calendarInstance.render();
+    return;
+  }
+
+  calendarInstance = new FullCalendar.Calendar(el, {
+    initialView: desiredView,
+    height: "auto",
+    headerToolbar: { left:"prev,next today", center:"title", right: desiredRight },
+    events: fcEvents,
+    views: {
+      dayGridMonth: { eventDisplay: "list-item" },
+      listWeek:      { eventDisplay: "auto" },
+      timeGridWeek: { eventDisplay: "block" },
+      timeGridDay:  { eventDisplay: "block" }
+    },
+    nowIndicator: true,
+    navLinks: true,
+    dayMaxEvents: true,
+    eventClassNames: (arg) => [catClass(arg?.event?.extendedProps?.category)],
+    eventDidMount: (arg) => { try { arg.el.classList.add(catClass(arg.event.extendedProps?.category)); } catch(_) {} },
+    windowResize: () => {
+      try{
+        const v = isMobileCal() ? "listWeek" : "dayGridMonth";
+        const r = isMobileCal() ? "listWeek,dayGridMonth" : "dayGridMonth,timeGridWeek,timeGridDay,listWeek";
+        if (calendarInstance.view.type !== v) calendarInstance.changeView(v);
+        calendarInstance.setOption("headerToolbar", { left:"prev,next today", center:"title", right:r });
+      }catch(_){}
+    },
+    eventClick: async (info) => {
+      const ev = info.event.extendedProps || {};
+      const eventId = info.event.id;
+      const roster = await GET_tryActions(["eventroster","roster","event_roster","getroster","get_roster"], { event_id: eventId });
+      await loadShiftsForEvent(eventId);
+      openModal({
+        ev,
+        roster,
+        approved: extractApproved(roster),
+        signupsAccepted: extractSignupsAccepted(roster),
+        signupsWait: extractSignupsWait(roster)
+      });
+    }
+  });
+  calendarInstance.render();
+}
+
+function extractApproved(roster){
+  if (!roster) return [];
+  if (Array.isArray(roster.approved)) return roster.approved;
+  if (roster.attendance && Array.isArray(roster.attendance.approved)) return roster.attendance.approved;
+  if (roster.attendance && Array.isArray(roster.attendance)) return roster.attendance;
+  if (Array.isArray(roster.rows)) return roster.rows;
+  return [];
+}
+function extractSignupsAccepted(roster){
+  if (!roster) return [];
+  if (roster.signups && Array.isArray(roster.signups.accepted)) return roster.signups.accepted;
+  if (roster.signups && Array.isArray(roster.signups)) return roster.signups;
+  return [];
+}
+function extractSignupsWait(roster){
+  if (!roster) return [];
+  if (roster.signups && Array.isArray(roster.signups.waitlisted)) return roster.signups.waitlisted;
+  if (roster.signups && Array.isArray(roster.signups.waitlist)) return roster.signups.waitlist;
+  if (roster.signups && Array.isArray(roster.signups.waitlisted_rows)) return roster.signups.waitlisted_rows;
+  return [];
+}
+
+/* ===== Modal ===== */
+let _modalEventId = null;
+function openModal(data){
+  const ev = data.ev || {};
+  _modalEventId = String(ev.event_id || ev.id || "");
+
+  const approved = data.approved || [];
+  const sAcc = data.signupsAccepted || [];
+  const sWait = data.signupsWait || [];
+
+  document.getElementById("mTitle").textContent = ev.title || ev.event_id || "Event";
+  document.getElementById("mWhen").textContent  = `${fmtDate(ev.start)}${ev.end ? (" → " + fmtDate(ev.end)) : ""}`;
+  document.getElementById("mWhere").textContent = ev.location ? `Location: ${ev.location}` : "";
+  const desc = ev.description || ev.details || ev.notes || "";
+  document.getElementById("mDesc").textContent = desc ? `Description: ${desc}` : "";
+  const pocName = String(ev.admin_poc_name || '').trim();
+  const pocEmail = String(ev.admin_poc_email || '').trim();
+  document.getElementById("mPocName").textContent = pocName || "Not assigned";
+  const pocEmailEl = document.getElementById("mPocEmail");
+  pocEmailEl.textContent = "";
+  if (pocEmail) {
+    const mailLink = document.createElement("a");
+    mailLink.href = "mailto:" + pocEmail;
+    mailLink.textContent = pocEmail;
+    pocEmailEl.appendChild(mailLink);
+  }
+
+  const capEl = document.getElementById("mCap");
+  const limit = Number(ev.signup_capacity || 0);
+  capEl.textContent = limit > 0 ? `Sign-ups: ${sAcc.length} / ${limit}` : `Sign-ups: ${sAcc.length} (no cap)`;
+
+  const eventIsActive = isActiveEvent(ev);
+  const selfActions = document.querySelector("#eventModal .self-actions");
+  if (selfActions) selfActions.style.display = eventIsActive ? "" : "none";
+
+  if (eventIsActive) {
+    setModalShiftUI(_modalEventId);
+  } else {
+    const shiftWrap = document.getElementById("mShiftWrap");
+    if (shiftWrap) shiftWrap.style.display = "none";
+  }
+
+  document.getElementById("mMyHours").value = "";
+  document.getElementById("mMyComment").value = "";
+  document.getElementById("mMyStatus").textContent = "";
+
+  const signupMeBtn = document.getElementById("mBtnSignupMe");
+  const requestMeBtn = document.getElementById("mBtnRequestMe");
+  if (signupMeBtn) signupMeBtn.onclick = eventIsActive ? (() => modalSignupMe(_modalEventId)) : null;
+  if (requestMeBtn) requestMeBtn.onclick = eventIsActive ? (() => modalRequestMe(_modalEventId)) : null;
+
+  const aUL = document.getElementById("mApproved");
+  aUL.innerHTML = "";
+  if (approved.length === 0) {
+    aUL.innerHTML = '<li class="muted small">No approved attendance yet.</li>';
+  } else {
+    approved.forEach(a => {
+      const li = document.createElement("li");
+      const hrs = (Number(a.hours_awarded) > 0) ? ` · Hours: ${a.hours_awarded}` : "";
+      const cmt = (a.comments || a.comment) ? ` — ${(a.comments || a.comment)}` : "";
+      const sid = String(a.shift_id ?? a.shiftId ?? a.shift ?? "").trim();
+      let sLab = a.shift_title || a.shiftTitle || a.shift_name || "";
+      if (!sLab && sid) sLab = shiftLabelById.get(sid) || sid;
+      const sTxt = sLab ? ` · Shift: ${sLab}` : "";
+      li.textContent = `${studentDisplayName(a.student_id ?? a.studentId ?? a.email)}${sTxt}${hrs}${cmt}`;
+      aUL.appendChild(li);
+    });
+  }
+
+  const sUL = document.getElementById("mSignups");
+  sUL.innerHTML = "";
+  if (sAcc.length === 0) {
+    sUL.innerHTML = '<li class="muted small">No sign-ups yet.</li>';
+  } else {
+    sAcc.forEach(s => {
+      const li = document.createElement("li");
+      const hrs = (Number(s.requested_hours ?? s.hours_requested ?? 0) > 0) ? ` · Hours: ${s.requested_hours ?? s.hours_requested}` : "";
+      const cmt = (s.comment || s.comments) ? ` — ${(s.comment || s.comments)}` : "";
+      const sid = String(s.shift_id ?? s.shiftId ?? s.shift ?? "").trim();
+      let sLab = s.shift_title || s.shiftTitle || s.shift_name || "";
+      if (!sLab && sid) sLab = shiftLabelById.get(sid) || sid;
+      const sTxt = sLab ? ` · Shift: ${sLab}` : "";
+      li.textContent = `${studentDisplayName(s.student_id ?? s.studentId ?? s.email)}${sTxt}${hrs}${cmt}`;
+      sUL.appendChild(li);
+    });
+  }
+
+  const wHdr = document.getElementById("waitHdr");
+  const wUL = document.getElementById("mWait");
+  wUL.innerHTML = "";
+  if (sWait.length){
+    wHdr.style.display = "block";
+    sWait.forEach(s => {
+      const li = document.createElement("li");
+      const hrs = (Number(s.requested_hours ?? s.hours_requested ?? 0) > 0) ? ` · Hours: ${s.requested_hours ?? s.hours_requested}` : "";
+      const cmt = (s.comment || s.comments) ? ` — ${(s.comment || s.comments)}` : "";
+      const sid = String(s.shift_id ?? s.shiftId ?? s.shift ?? "").trim();
+      let sLab = s.shift_title || s.shiftTitle || s.shift_name || "";
+      if (!sLab && sid) sLab = shiftLabelById.get(sid) || sid;
+      const sTxt = sLab ? ` · Shift: ${sLab}` : "";
+      li.textContent = `${studentDisplayName(s.student_id ?? s.studentId ?? s.email)}${sTxt}${hrs}${cmt}`;
+      wUL.appendChild(li);
+    });
+  } else {
+    wHdr.style.display = "none";
+  }
+
+  document.getElementById("eventModal").style.display = "flex";
+
+  document.getElementById("loadToFormBtn").onclick = async () => {
+    document.getElementById('ev_id').value    = ev.event_id || '';
+    document.getElementById('ev_title').value = ev.title || '';
+    document.getElementById('ev_cat').value   = ev.category || ev.type || 'Events';
+    document.getElementById('ev_start').value = ev.start ? toLocalInput(ev.start) : '';
+    document.getElementById('ev_end').value   = ev.end ? toLocalInput(ev.end) : '';
+    document.getElementById('ev_loc').value   = ev.location || '';
+    document.getElementById('ev_hours').value = ev.hours_value != null ? ev.hours_value : 0;
+    document.getElementById('ev_cap').value   = ev.signup_capacity != null ? ev.signup_capacity : 0;
+    document.getElementById('ev_notes').value = ev.notes || ev.description || '';
+    document.getElementById('ev_poc_name').value = ev.admin_poc_name || '';
+    document.getElementById('ev_poc_email').value = ev.admin_poc_email || '';
+
+    try{
+      const shifts = await loadShiftsForEvent(ev.event_id || ev.id || "");
+      const required = isTrue(ev?.shifts_required);
+      setShiftEditorFromEvent(ev.event_id || ev.id || "", shifts, required);
+    }catch(_){
+      setShiftEditorFromEvent(ev.event_id || ev.id || "", [], isTrue(ev?.shifts_required));
+    }
+
+    closeModal();
+    document.getElementById('evCard')?.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+}
+function closeModal(){ document.getElementById("eventModal").style.display = "none"; }
+document.getElementById("mClose").addEventListener("click", closeModal);
+document.getElementById("closeBtn").addEventListener("click", closeModal);
+
+async function modalSignupMe(eventId){
+  const st = document.getElementById("mMyStatus");
+  if (!eventId){ st.textContent = "No event id."; return; }
+
+  const ev = findEventById(eventId);
+  if (!ev || !isActiveEvent(ev)){
+    st.textContent = "Event inactive.";
+    showPopup(false, "Event inactive", "Sign-ups are closed for this event.");
+    return;
+  }
+
+  const shiftId = modalSelectedShift();
+  if (mustPickShiftForEvent(eventId) && !shiftId){
+    st.textContent = "Pick a shift.";
+    showPopup(false, "Missing shift", "This event requires a shift selection.");
+    return;
+  }
+
+  st.textContent = "Submitting…";
+  const requestedHours = safeHours(document.getElementById("mMyHours").value);
+  const comment = (document.getElementById("mMyComment").value || "").trim();
+
+  const out = await POST_tryActions(
+    ["signup","event_signup","sign_up","submitSignup","submit_signup","newsignup","new_signup"],
+    {
+      student_id: currentOfficerId,
+      event_id: eventId,
+      shift_id: shiftId,
+      created_by: "officer",
+      actor_id: currentOfficerId,
+      requested_hours: requestedHours,
+      comment,
+      notify: true,
+      source: "portal_officer",
+      current_semester: CURRENT_SEMESTER
+    }
+  );
+
+  if (out && out.ok){
+    openConfetti("Signed up", requestedHours == null ? "You have been added to the sign-up list." : `You have been added to the sign-up list.\nRequested hours: ${requestedHours}`);
+    st.textContent = "Done.";
+    await refreshMe();
+  } else {
+    const err = (out && (out.error || out.message)) || "Sign-up failed";
+    showPopup(false, "Sign-up failed", err);
+    st.textContent = "Failed.";
+  }
+}
+
+async function modalRequestMe(eventId){
+  const st = document.getElementById("mMyStatus");
+  if (!eventId){ st.textContent = "No event id."; return; }
+
+  const ev = findEventById(eventId);
+  if (!ev || !isActiveEvent(ev)){
+    st.textContent = "Event inactive.";
+    showPopup(false, "Event inactive", "Attendance requests are closed for this event.");
+    return;
+  }
+
+  const shiftId = modalSelectedShift();
+  if (mustPickShiftForEvent(eventId) && !shiftId){
+    st.textContent = "Pick a shift.";
+    showPopup(false, "Missing shift", "This event requires a shift selection.");
+    return;
+  }
+
+  st.textContent = "Submitting…";
+  const requestedHours = safeHours(document.getElementById("mMyHours").value);
+  const comment = (document.getElementById("mMyComment").value || "").trim();
+
+  const out = await POST_tryActions(
+    ["request","attendance_request","submitrequest","submit_request","newrequest","new_request"],
+    {
+      student_id: currentOfficerId,
+      event_id: eventId,
+      shift_id: shiftId,
+      requested_hours: requestedHours,
+      comment,
+      notify: true,
+      source: "portal_officer",
+      current_semester: CURRENT_SEMESTER
+    }
+  );
+
+  if (out && out.ok){
+    openConfetti("Request submitted", requestedHours == null ? "Your attendance request was submitted." : `Your attendance request was submitted.\nRequested hours: ${requestedHours}`);
+    st.textContent = "Done.";
+    await refreshMe();
+  } else {
+    const err = (out && (out.error || out.message)) || "Request failed";
+    showPopup(false, "Request failed", err);
+    st.textContent = "Failed.";
+  }
+}
+
+/* ===== Save Event ===== */
+async function saveEvent(){
+  const msgEl = document.getElementById('evMsg');
+  function setMsg(ok, text){ msgEl.className = "msg " + (ok ? "ok" : "err"); msgEl.textContent = text || ""; }
+
+  const shiftPack = readShiftEditor(); 
+
+  let startDt = document.getElementById('ev_start').value || '';
+  let endDt = document.getElementById('ev_end').value || '';
+  let hoursInput = Number(document.getElementById('ev_hours').value || 0);
+
+  if (hoursInput === 0 && startDt && endDt) {
+    let d1 = new Date(startDt);
+    let d2 = new Date(endDt);
+    if (!isNaN(d1) && !isNaN(d2) && d2 > d1) {
+      hoursInput = (d2 - d1) / (1000 * 60 * 60);
+      hoursInput = Math.round(hoursInput * 4) / 4; 
+    }
+  }
+
+  const payload = {
+    event_id: (document.getElementById('ev_id').value || '').trim(),
+    title: (document.getElementById('ev_title').value || '').trim(),
+    category: document.getElementById('ev_cat').value || 'Events',
+    start: startDt,
+    end: endDt,
+    location: (document.getElementById('ev_loc').value || '').trim(),
+    hours_value: hoursInput,
+    signup_capacity: Number(document.getElementById('ev_cap').value || 0),
+    notes: (document.getElementById('ev_notes').value || '').trim(),
+    admin_poc_name: (document.getElementById('ev_poc_name').value || '').trim(),
+    admin_poc_email: (document.getElementById('ev_poc_email').value || '').trim(),
+    active: true,
+    shifts_enabled: !!shiftPack.enabled,
+    shifts_required: shiftPack.enabled ? !!shiftPack.required : false,
+    shifts_remove_all: !!shiftPack.removeAll,
+    shifts: Array.isArray(shiftPack.shifts) ? shiftPack.shifts : [],
+    notify: true,
+    source: "portal_officer",
+    current_semester: CURRENT_SEMESTER
+  };
+
+  if (!payload.event_id || !payload.title || !payload.start){
+    setMsg(false, "Please fill Event ID, Title, and Start.");
+    showPopup(false, "Save failed", "Please fill Event ID, Title, and Start.");
+    return;
+  }
+  if (payload.end && new Date(payload.end) < new Date(payload.start)){
+    setMsg(false, "End time cannot be before Start.");
+    showPopup(false, "Save failed", "End time cannot be before Start.");
+    return;
+  }
+
+  setMsg(true, "Saving…");
+
+  const out = await POST_tryActions(
+    ["upsertevent","upsert_event","saveevent","save_event","addevent","add_event","editevent","edit_event"],
+    payload
+  );
+
+  if (!out.ok){
+    const err = (out.error || out.message || "Save failed") + (out.body ? " (see console)" : "");
+    setMsg(false, err);
+    showPopup(false, "Save failed", err);
+    return;
+  }
+
+  try{
+    if (shiftPack.enabled){
+      if (shiftPack.removeAll){
+        await POST_tryActions(["clearshifts","clear_shifts","delete_shifts","remove_shifts","shifts_clear"], {
+          event_id: payload.event_id,
+          source: "portal_officer"
+        });
+      } else if (shiftPack.shifts.length){
+        await POST_tryActions(["upsertshifts","upsert_shifts","setshifts","set_shifts","save_shifts","shifts_upsert"], {
+          event_id: payload.event_id,
+          shifts_required: !!shiftPack.required,
+          shifts: shiftPack.shifts,
+          source: "portal_officer"
+        });
+      }
+    } else if (shiftPack.removeAll){
+      await POST_tryActions(["clearshifts","clear_shifts","delete_shifts","remove_shifts","shifts_clear"], {
+        event_id: payload.event_id,
+        source: "portal_officer"
+      });
+    }
+  }catch(_){}
+
+  setMsg(true, "Saved!");
+  openConfetti("Event saved", "Your event was saved successfully.");
+
+  const evResp = await GET({ action:"events" });
+  eventsCache = Array.isArray(evResp) ? evResp : (evResp && Array.isArray(evResp.events) ? evResp.events : []);
+  activeEventsCache = (eventsCache || []).filter(isActiveEvent);
+
+  shiftsCacheByEvent.clear();
+  shiftLabelById.clear();
+
+  fillEventSelects(activeEventsCache);
+  buildCalendar(eventsCache);
+
+  setShiftUI("req", document.getElementById("reqEvent")?.value || "");
+  setShiftUI("su", document.getElementById("signupEvent")?.value || "");
+
+  document.getElementById('eventForm').reset();
+  clearShiftEditorUI();
+  autofillEventIdIfEmpty();
+}
+
+/* ===== EVENT LOOKUP ===== */
+function findEventById(eventId){
+  const id = String(eventId || "").trim();
+  return (eventsCache || []).find(e => String(e.event_id || "").trim() === id) || null;
+}
+
+/* ===== OFFICER REQUIREMENTS: OWN ACCOUNT, READ-ONLY ===== */
+async function refreshOfficerRequirements(){
+  const list = document.getElementById("officerReqList");
+  const status = document.getElementById("officerReqStatus");
+  if (!list || !status || !currentOfficerId) return;
+
+  status.textContent = "Loading requirements…";
+  try {
+    const resp = await GET({ action:"studentsummary", student_id:currentOfficerId });
+    if (!resp || resp.ok === false){
+      const error = resp?.error || resp?.message || "Unable to load requirements.";
+      status.textContent = "Could not load your requirements.";
+      list.innerHTML = `<div class="err" style="padding:12px;">${esc(error)}</div>`;
+      return;
+    }
+
+    const rows = Array.isArray(resp.requirements) ? resp.requirements : [];
+    const completion = new Map();
+    rows.forEach(r => {
+      const key = canonicalRequirementKey(r.requirement_key ?? r.key ?? "");
+      if (!key) return;
+      completion.set(key, isTrue(r.is_checked ?? r.checked ?? false));
+    });
+
+    const keys = [...new Set([...Object.keys(REQUIREMENT_LABELS), ...completion.keys()])];
+    const completed = keys.filter(key => completion.get(key) === true).length;
+    status.textContent = `${completed} of ${keys.length} requirements completed · Read-only`;
+    list.innerHTML = keys.map(key => {
+      const checked = completion.get(key) === true;
+      const label = REQUIREMENT_LABELS[key] || key;
+      return `<div class="rq-row">
+        <label class="rq-lbl" style="cursor:default;">
+          <input type="checkbox" disabled ${checked ? "checked" : ""} aria-label="${esc(label)}" style="width:auto;opacity:1;accent-color:#F4CA3D;cursor:default;">
+          <span>${esc(label)}</span>
+        </label>
+        <span class="rq-pill">${checked ? "Completed" : "Not completed"}</span>
+      </div>`;
+    }).join("") || '<div class="muted small" style="padding:12px;">No requirements available.</div>';
+  } catch (err){
+    console.error("Requirements load failed:", err);
+    status.textContent = "Could not load your requirements.";
+    list.innerHTML = '<div class="err" style="padding:12px;">Please try Refresh.</div>';
+  }
+}
+
+/* ===== NATIVE FORMS + PERSONAL FILE LINKS ===== */
+let _pwStudentId = "";
+let _pwStudents = [];
+let _pwSignups = [];
+let _pwFiles = [];
+let _pwForms = [];
+let _pwFutureOpen = true;
+let _pwWired = false;
+
+function pwEsc(v){
+  return String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function pwRows(resp){
+  if (Array.isArray(resp)) return resp;
+  if (resp && Array.isArray(resp.rows)) return resp.rows;
+  return [];
+}
+function pwBool(v){
+  if (v === true) return true;
+  const s = String(v ?? "").trim().toLowerCase();
+  return s === "true" || s === "yes" || s === "1" || s === "on";
+}
+function pwStatusLabel(v){
+  const s = String(v || "pending").trim().toLowerCase();
+  return s ? s[0].toUpperCase() + s.slice(1) : "Pending";
+}
+function pwFriendlyError(raw){
+  const s = String(raw || "Something went wrong.");
+  const map = {
+    pending_form_already_exists:"You already have a pending form for that event or sign-up.",
+    future_absence_form_closed:"The Future Absence Form is currently closed.",
+    active_signup_not_found:"That sign-up is no longer active. Refresh and choose another sign-up.",
+    coverage_student_required:"Select the person providing coverage.",
+    google_drive_link_required:"Enter a Google Drive, Docs, Sheets, Slides, or Forms link."
+  };
+  return map[s] || s.replaceAll("_", " ");
+}
+function pwStudentName(s){
+  if (!s) return "";
+  return String(s.name || s.full_name || s.display_name || s.preferred_name || `${s.first_name || ""} ${s.last_name || ""}`.trim() || s.email || s.student_id || "").trim();
+}
+function pwEventLabel(row){
+  const title = row?.event_title || row?.title || row?.event_id || "Event";
+  const dt = row?.event_start || row?.start || "";
+  let dateText = "";
+  try { if (dt) dateText = new Date(dt).toLocaleDateString([], {month:"short",day:"numeric",year:"numeric"}); } catch(_) {}
+  const shift = row?.shift_title || row?.shift_id || "";
+  return `${title}${dateText ? " — " + dateText : ""}${shift ? " — " + shift : ""}`;
+}
+function pwUpcomingEvents(){
+  const cutoff = Date.now() - 86400000;
+  return [...(eventsCache || [])].filter(ev => {
+    const t = Date.parse(ev.start || ev.event_start || "");
+    if (isNaN(t) || t < cutoff) return false;
+    try { return typeof isActiveEvent === "function" ? isActiveEvent(ev) : true; } catch(_) { return true; }
+  }).sort((a,b)=>Date.parse(a.start || a.event_start)-Date.parse(b.start || b.event_start));
+}
+function pwFillCoverage(){
+  const sel = document.getElementById("dropSwapCoverageStudent");
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Select a person…</option>';
+  _pwStudents
+    .filter(s => _norm(s.student_id || s.email) !== _norm(_pwStudentId))
+    .sort((a,b)=>pwStudentName(a).localeCompare(pwStudentName(b)))
+    .forEach(s => {
+      const id = String(s.student_id || s.email || "").trim();
+      if (!id) return;
+      const role = String(s.role || "student").trim();
+      sel.appendChild(new Option(`${pwStudentName(s) || id} — ${role}`, id));
+    });
+}
+function pwFillSignups(){
+  const sel = document.getElementById("dropSwapSignup");
+  const btn = document.getElementById("dropSwapSubmitBtn");
+  if (!sel) return;
+  sel.innerHTML = "";
+  if (!_pwSignups.length){
+    sel.appendChild(new Option("No current sign-ups available", ""));
+    sel.disabled = true;
+    if (btn) btn.disabled = true;
+    return;
+  }
+  sel.disabled = false;
+  if (btn) btn.disabled = false;
+  sel.appendChild(new Option("Select a current sign-up…", ""));
+  _pwSignups.forEach(r => sel.appendChild(new Option(pwEventLabel(r), String(r.signup_id || ""))));
+}
+function pwFillFutureEvents(){
+  const sel = document.getElementById("futureAbsenceEvent");
+  const btn = document.getElementById("futureAbsenceSubmitBtn");
+  const pill = document.getElementById("futureAbsenceState");
+  if (!sel || !btn || !pill) return;
+  pill.textContent = _pwFutureOpen ? "Open" : "Closed";
+  pill.className = `portal-status-pill ${_pwFutureOpen ? "open" : "closed"}`;
+  const list = pwUpcomingEvents();
+  sel.innerHTML = "";
+  if (!list.length){
+    sel.appendChild(new Option("No upcoming events", ""));
+    sel.disabled = true;
+    btn.disabled = true;
+    return;
+  }
+  list.forEach(ev => {
+    const id = String(ev.event_id || ev.id || "").trim();
+    if (id) sel.appendChild(new Option(pwEventLabel(ev), id));
+  });
+  sel.disabled = !_pwFutureOpen;
+  btn.disabled = !_pwFutureOpen;
+}
+function pwRenderFiles(){
+  const box = document.getElementById("portalFileList");
+  if (!box) return;
+  if (!_pwFiles.length){
+    box.innerHTML = '<div class="muted small">No file links have been added to your portal.</div>';
+    return;
+  }
+  box.innerHTML = _pwFiles.map(f => `
+    <div class="portal-file-item">
+      <div>
+        <a href="${pwEsc(f.url)}" target="_blank" rel="noopener">${pwEsc(f.title || "Open file")}</a>
+        ${f.notes ? `<div class="muted small">${pwEsc(f.notes)}</div>` : ""}
+      </div>
+      <button type="button" class="secondary portal-file-remove" data-file-id="${pwEsc(f.file_id)}">Remove</button>
+    </div>`).join("");
+  box.querySelectorAll("[data-file-id]").forEach(btn => btn.addEventListener("click", async ()=>{
+    if (!window.confirm("Remove this file link from your portal?")) return;
+    const out = await POST("removeportalfile", {file_id:btn.dataset.fileId, actor_id:_pwStudentId});
+    const msg = document.getElementById("portalFileMsg");
+    if (!out?.ok){ toast(msg,false,pwFriendlyError(out?.error || out?.message)); return; }
+    toast(msg,true,"File link removed.");
+    await pwLoadFiles();
+  }));
+}
+function pwRenderMyForms(){
+  const body = document.getElementById("myPortalFormsRows");
+  if (!body) return;
+  if (!_pwForms.length){ body.innerHTML = '<tr><td colspan="4" class="muted small">No forms submitted yet.</td></tr>'; return; }
+  body.innerHTML = _pwForms.map(r => `
+    <tr>
+      <td>${_norm(r.form_type) === "drop_swap" ? "Drop / Swap" : "Future Absence"}</td>
+      <td>${pwEsc(r.event_title || r.event_id || "—")}</td>
+      <td>${pwEsc(pwStatusLabel(r.status))}</td>
+      <td>${pwEsc(r.owner_comment || "—")}</td>
+    </tr>`).join("");
+}
+async function pwLoadFiles(){
+  const out = await GET({action:"portalfiles", student_id:_pwStudentId});
+  _pwFiles = pwRows(out);
+  pwRenderFiles();
+}
+async function pwLoadForms(){
+  const out = await GET({action:"myportalforms", student_id:_pwStudentId});
+  _pwForms = pwRows(out);
+  pwRenderMyForms();
+}
+async function pwLoadWorkflowData(){
+  const [studentsOut, signupsOut, settingsOut] = await Promise.all([
+    GET({action:"students"}),
+    GET({action:"mysignups", student_id:_pwStudentId}),
+    GET({action:"futureabsencestatus"})
+  ]);
+  _pwStudents = Array.isArray(studentsOut) ? studentsOut : (studentsOut?.students || studentsOut?.rows || []);
+  _pwSignups = pwRows(signupsOut);
+  _pwFutureOpen = settingsOut?.future_absence_open !== false && !["false","0","closed"].includes(String(settingsOut?.future_absence_open ?? "true").toLowerCase());
+  pwFillCoverage();
+  pwFillSignups();
+  pwFillFutureEvents();
+  await Promise.all([pwLoadFiles(), pwLoadForms()]);
+}
+function pwWireOnce(){
+  if (_pwWired) return;
+  _pwWired = true;
+  const found = document.getElementById("dropSwapFoundCoverage");
+  const coverageWrap = document.getElementById("dropSwapCoverageWrap");
+  const syncCoverage = ()=>{
+    const on = !!found?.checked;
+    if (coverageWrap) coverageWrap.style.display = on ? "block" : "none";
+    const sel = document.getElementById("dropSwapCoverageStudent");
+    if (sel) sel.required = on;
+  };
+  found?.addEventListener("change", syncCoverage);
+  syncCoverage();
+
+  document.getElementById("dropSwapPortalForm")?.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("dropSwapMsg");
+    const btn = document.getElementById("dropSwapSubmitBtn");
+    const signupId = String(document.getElementById("dropSwapSignup")?.value || "").trim();
+    const foundCoverage = !!found?.checked;
+    const coverageId = String(document.getElementById("dropSwapCoverageStudent")?.value || "").trim();
+    const details = String(document.getElementById("dropSwapDetails")?.value || "").trim();
+    if (!signupId){ toast(msg,false,"Select one of your current sign-ups."); return; }
+    if (foundCoverage && !coverageId){ toast(msg,false,"Select the person providing coverage."); return; }
+    btn.disabled = true;
+    const out = await POST("submitdropswap", {
+      student_id:_pwStudentId,
+      signup_id:signupId,
+      found_coverage:foundCoverage,
+      coverage_student_id:foundCoverage ? coverageId : "",
+      details
+    });
+    btn.disabled = false;
+    if (!out?.ok){ toast(msg,false,pwFriendlyError(out?.error || out?.message)); return; }
+    toast(msg,true,"Form submitted.");
+    openConfetti("Form Submitted", "Your Drop / Swap form was submitted.");
+    document.getElementById("dropSwapPortalForm").reset();
+    syncCoverage();
+    await pwLoadForms();
+  });
+
+  document.getElementById("futureAbsencePortalForm")?.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("futureAbsenceMsg");
+    const btn = document.getElementById("futureAbsenceSubmitBtn");
+    const eventId = String(document.getElementById("futureAbsenceEvent")?.value || "").trim();
+    if (!_pwFutureOpen){ toast(msg,false,"The Future Absence Form is closed."); return; }
+    if (!eventId){ toast(msg,false,"Select an upcoming event."); return; }
+    btn.disabled = true;
+    const out = await POST("submitfutureabsence", {student_id:_pwStudentId,event_id:eventId});
+    btn.disabled = false;
+    if (!out?.ok){ toast(msg,false,pwFriendlyError(out?.error || out?.message)); return; }
+    toast(msg,true,"Form submitted.");
+    openConfetti("Form Submitted", "Your Future Absence form was submitted.");
+    await pwLoadForms();
+  });
+
+  document.getElementById("portalFileForm")?.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("portalFileMsg");
+    const btn = document.getElementById("portalFileAddBtn");
+    const title = String(document.getElementById("portalFileTitle")?.value || "").trim();
+    const url = String(document.getElementById("portalFileUrl")?.value || "").trim();
+    const notes = String(document.getElementById("portalFileNotes")?.value || "").trim();
+    btn.disabled = true;
+    const out = await POST("addportalfile", {student_id:_pwStudentId,actor_id:_pwStudentId,title,url,notes});
+    btn.disabled = false;
+    if (!out?.ok){ toast(msg,false,pwFriendlyError(out?.error || out?.message)); return; }
+    toast(msg,true,"File link added to your portal.");
+    openConfetti("File Added", "Your file link was added to your portal.");
+    document.getElementById("portalFileForm").reset();
+    await pwLoadFiles();
+  });
+}
+async function initPersonalPortalTools(studentId){
+  _pwStudentId = String(studentId || "").trim();
+  if (!_pwStudentId || !document.getElementById("personalWorkflowCard")) return;
+  pwWireOnce();
+  await pwLoadWorkflowData();
+}
+
+</script>
+</body>
+</html>
